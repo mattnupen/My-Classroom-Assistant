@@ -195,7 +195,7 @@ section must win against blind.
 - **Archetype:** floating bar, `position:fixed`, top 12px, inside the container, 60px tall, radius 18.
 - **Layout:** Left is the wordmark: a 32px mark (chalk square, sun sticky, orange loop, as in the tile
   and favicon) and "My Classroom Assistant" in Bricolage 750 19px. Right are the links `How it works` ·
-  `Privacy` · `GitHub ↗` (Figtree 650 15px `--ink-2`) and then the small primary copy button.
+  `Privacy` · `GitLab ↗` (Figtree 650 15px `--ink-2`) and then the small primary copy button.
 - **Motion (not a scrub):** register as `pass`, ignore `p`, and read the hero CTA’s rect. While the hero
   CTA is visible, the bar is transparent and the button is `visibility:hidden; opacity:0;
   translateY(-6px)`. Once the CTA bottom is above 64px, the bar becomes `rgb(250 246 238 / .84)` with
@@ -454,7 +454,7 @@ section must win against blind.
 
 ### 09 · footer — `sections/09-footer.html`
 - **Point:** Links, license, author.
-- **Layout:** Row 1: the wordmark on the left, the links on the right (Try the demo · GitHub ↗ ·
+- **Layout:** Row 1: the wordmark on the left, the links on the right (Try the demo · GitLab ↗ ·
   Privacy one-pager · Claude for Teachers ↗). A hairline. Row 2 in micro: "Free and open source · MIT
   License" · "Made by a teacher · Matt Nupen" · "Sample names on this page are made up."
 - **Motion:** none. The nav’s phone links live here.

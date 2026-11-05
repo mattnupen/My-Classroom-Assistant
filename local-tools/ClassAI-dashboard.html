@@ -993,7 +993,7 @@ function daysSince(iso) {
   const d = new Date(iso + 'T12:00:00');
   return isNaN(d) ? 0 : Math.floor((Date.now() - d.getTime()) / 86400000);
 }
-const GETTING_STARTED = 'https://github.com/mattnupen/My-Classroom-Assistant/blob/main/setup/getting-started.md';
+const GETTING_STARTED = 'https://gitlab.com/matt.nupen/my-classroom-assistant/-/blob/main/setup/getting-started.md';
 
 // The guide: a title, a one-line summary for when it's folded, three steps, a note.
 function buildGuide(w, setup, setUp) {

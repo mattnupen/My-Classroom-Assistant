@@ -20,7 +20,7 @@ Want the long view? **Demo Semester** (same sidebar) shows a fictional class run
 
 ## Install it in one sentence
 
-Download this folder ([ZIP](https://github.com/mattnupen/My-Classroom-Assistant/archive/refs/heads/main.zip)), open it in Claude Cowork, and type:
+Download this folder ([ZIP](https://gitlab.com/matt.nupen/my-classroom-assistant/-/archive/main/my-classroom-assistant-main.zip)), open it in Claude Cowork, and type:
 
 > **"Set up my classroom."**
 

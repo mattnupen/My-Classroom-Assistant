@@ -6,7 +6,7 @@ What's next for My Classroom Assistant, roughly in priority order. Add to it fre
 
 - [ ] **Homepage privacy claim.** The homepage (`index.html`, built from `site-v2/`) still says the AI never sees student data. That's no longer true for teachers on the Claude for Teachers option. Narrow it to "by default" (e.g. "private by default, direct only with your district's permission") and check the homepage uses the plain option names.
 - [ ] **Reinstall the app builder** in your own Claude account: delete the old one under Customize → Skills and upload the current `teacher-app-builder-skill-upload.zip`. The installed copy is the pre-2.0 version.
-- [ ] **Tag the 2.1.0 release** on GitHub.
+- [ ] **Tag the 2.1.0 release** on GitLab.
 - [ ] **Check the site's HTTPS certificate** (flagged as a release blocker in `INTEGRATION-REPORT.md`): myclassroomassistant.com should load with no browser warning.
 - [ ] **Print-check Progress Cards, Badges, and Random Groups** with the demo class after the restyle: same number per page as before, nothing cut off.
 - [ ] **Print-check the privacy one-pager** (`setup/permissions/privacy-one-pager.html`): it should still fit on one page.
@@ -21,10 +21,10 @@ What's next for My Classroom Assistant, roughly in priority order. Add to it fre
 
 ## Tell teachers when there's an update
 
-Right now a teacher only learns about a new version by checking GitHub, and most don't have an account.
+Right now a teacher only learns about a new version by checking GitLab, and most don't have an account.
 
 - [ ] **Email list for update notes.** Needs Matt to pick a provider (something free and simple, e.g. Buttondown). Add a sign-up link to the homepage (`site-v2/`, then rebuild `index.html`), the README, and the end of `setup/getting-started.md`. Collect email only, no school or class details. Send one short note per release, drawn from its `CHANGELOG.md` entry, ending with "say 'update my assistant' over a break."
-- [ ] **The assistant mentions new versions itself.** At most once a week, Claude fetches the public `VERSION` file from `raw.githubusercontent.com/mattnupen/My-Classroom-Assistant/main/VERSION` and compares it with the local one. If it's newer, one line at the end of that chat: *"There's a new version of your assistant. Say 'update my assistant' over a break."* Rules:
+- [ ] **The assistant mentions new versions itself.** At most once a week, Claude fetches the public `VERSION` file from `gitlab.com/matt.nupen/my-classroom-assistant/-/raw/main/VERSION` and compares it with the local one. If it's newer, one line at the end of that chat: *"There's a new version of your assistant. Say 'update my assistant' over a break."* Rules:
   - It fetches one public file and sends nothing.
   - Never during the first chat, a crisis follow-up, or when the teacher is short on time.
   - Once per version. Record the last version mentioned in `my-classroom/.installed-version`.

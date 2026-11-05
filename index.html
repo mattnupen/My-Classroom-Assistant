@@ -558,7 +558,7 @@ html.mca-reduced [data-pin] > * { position:relative !important; top:auto !import
 /* Copy-the-prompt + show-the-prompt wiring. One prompt, every [data-copy-prompt] button. */
 (function () {
   "use strict";
-  var PROMPT = "Set up My Classroom Assistant from https://github.com/mattnupen/My-Classroom-Assistant — download it, then interview me about my class and build my assistant.";
+  var PROMPT = "Set up My Classroom Assistant from https://gitlab.com/matt.nupen/my-classroom-assistant — download it, then interview me about my class and build my assistant.";
   var DONE_MS = 2400;
 
   function groupOf(el) { return el.closest("[data-copy-group]"); }
@@ -711,11 +711,11 @@ html.mca-reduced [data-pin] > * { position:relative !important; top:auto !import
       </nav>
 
       <div class="nv-right">
-        <!-- solid: GitHub steps aside as a quiet text link, left of the button -->
-        <a class="nv-link nv-link--out nv-gh-link" href="https://github.com/mattnupen/My-Classroom-Assistant" rel="noopener" tabindex="-1" aria-hidden="true">GitHub<svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
+        <!-- solid: GitLab steps aside as a quiet text link, left of the button -->
+        <a class="nv-link nv-link--out nv-gh-link" href="https://gitlab.com/matt.nupen/my-classroom-assistant" rel="noopener" tabindex="-1" aria-hidden="true">GitLab<svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
         <div class="nv-slot">
-        <!-- top: the slot holds GitHub as a plain text link, right-aligned on the column line -->
-        <a class="nv-chip" href="https://github.com/mattnupen/My-Classroom-Assistant" rel="noopener"><span>GitHub</span><svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
+        <!-- top: the slot holds GitLab as a plain text link, right-aligned on the column line -->
+        <a class="nv-chip" href="https://gitlab.com/matt.nupen/my-classroom-assistant" rel="noopener"><span>GitLab</span><svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
       <div class="mca-copy nv-cta" data-copy-group>
         <button class="mca-btn mca-btn--primary mca-btn--sm mca-copy__btn nv-btn" type="button" data-copy-prompt tabindex="-1" aria-hidden="true">
           <span class="mca-copy__glyph" aria-hidden="true">
@@ -856,8 +856,8 @@ html.mca-reduced [data-pin] > * { position:relative !important; top:auto !import
   transition:stroke-dashoffset var(--d-3) var(--ease-out), opacity 0s;
 }
 
-/* the right cluster: [GitHub text link (solid only)] [slot]. The slot is locked to the copy button's
-   width (set in JS) and holds either the GitHub chip (top, lift) or the copy button (solid), stacked
+/* the right cluster: [GitLab text link (solid only)] [slot]. The slot is locked to the copy button's
+   width (set in JS) and holds either the GitLab chip (top, lift) or the copy button (solid), stacked
    on one spot, so nothing else on the bar ever moves. */
 #nav .nv-right{ justify-self:end; display:flex; align-items:center; gap:6px; }
 #nav .nv-slot{ position:relative; margin-right:calc(var(--pad) - 9px); display:grid; justify-items:end; align-items:center; }
@@ -865,7 +865,7 @@ html.mca-reduced [data-pin] > * { position:relative !important; top:auto !import
 #nav .nv-cta{ display:block; position:static; flex:none; gap:0; }
 #nav .nv-slot > .nv-cta{ justify-self:stretch; } /* fills the locked slot, so "Copied" never changes the width */
 
-/* GitHub, top state: a plain text link like the others (no ring, nothing boxed competes with the
+/* GitLab, top state: a plain text link like the others (no ring, nothing boxed competes with the
    hero's orange button). Its arrow ends exactly on the page column, in line with the hero's right edge. */
 #nav .nv-chip{
   position:relative; display:inline-flex; align-items:center; gap:4px; height:40px; padding:0 0 0 12px;
@@ -883,7 +883,7 @@ html.mca-reduced [data-pin] > * { position:relative !important; top:auto !import
   transition:opacity 140ms var(--fill), transform 200ms var(--fill), visibility 0s linear 200ms;
 }
 
-/* GitHub, solid state: it steps into the link row, left of the button */
+/* GitLab, solid state: it steps into the link row, left of the button */
 #nav .nv-gh-link{
   visibility:hidden; opacity:0; transform:translateX(6px);
   transition:opacity 200ms var(--fill), transform 200ms var(--fill), visibility 0s linear 200ms, color var(--d-2), background-color var(--d-2);
@@ -948,7 +948,7 @@ html.mca-reduced #nav .nv-bar, html.mca-reduced #nav .nv-bar *, html.mca-reduced
   #nav .nv-right{ gap:4px; margin-left:12px; }
 }
 @media (max-width: 899px){
-  /* tablets keep GitHub, compact: the outbound arrow drops to save room */
+  /* tablets keep GitLab, compact: the outbound arrow drops to save room */
   #nav .nv-gh-link .nv-out, #nav .nv-chip .nv-out{ display:none; }
   #nav .nv-link{ padding:0 9px; }
 }
@@ -1801,7 +1801,7 @@ html.mca-reduced #nav .nv-bar, html.mca-reduced #nav .nv-bar *, html.mca-reduced
                   <ol class="su-log">
                     <li class="su-row su-row--intro" data-l="-1"><div class="su-intro"><span class="su-av su-av--lg" aria-hidden="true"></span><p class="su-intro__t">Classroom AI</p><p class="su-intro__s">New chat · it asks, you answer</p><p class="su-intro__plan"><span>Your class</span><span>The goal</span><span>Its personality</span><span>House rules</span></p></div></li>
                     <li class="su-row su-row--day" data-l="-1"><p class="su-day">Sunday · 8:12 pm</p></li>
-                    <li class="su-row su-row--you su-row--paste" data-l="-1"><div class="su-paste"><p class="su-paste__h"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="3" width="9.6" height="11" rx="2"/><path d="M6 3V2.4c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9V3"/><path d="M5.8 7.6h4.4M5.8 10.2h3"/></svg><span class="mca-sr">You pasted the </span>Setup prompt<i aria-hidden="true">·</i><span>pasted</span></p><p class="su-paste__t">Set up My Classroom Assistant from github.com/mattnupen/My-Classroom-Assistant — download it, then interview me about my class and build my assistant.</p></div></li>
+                    <li class="su-row su-row--you su-row--paste" data-l="-1"><div class="su-paste"><p class="su-paste__h"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="3" width="9.6" height="11" rx="2"/><path d="M6 3V2.4c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9V3"/><path d="M5.8 7.6h4.4M5.8 10.2h3"/></svg><span class="mca-sr">You pasted the </span>Setup prompt<i aria-hidden="true">·</i><span>pasted</span></p><p class="su-paste__t">Set up My Classroom Assistant from gitlab.com/matt.nupen/my-classroom-assistant — download it, then interview me about my class and build my assistant.</p></div></li>
                     <li class="su-row su-row--ai" data-l="-1"><span class="su-av" aria-hidden="true"></span><p class="su-b"><span class="su-who">Classroom AI</span>Hi. I’m your new Classroom AI. First, what do you teach?</p></li>
                     <li class="su-row su-row--you" data-l=".05"><p class="su-b"><span class="su-who">You</span>8th grade English. 26 kids, last period.</p></li>
                     <li class="su-row su-row--ai" data-l=".10"><span class="su-av" aria-hidden="true"></span><p class="su-b"><span class="mca-sr">Classroom AI: </span>If this year went well, what would be different?</p></li>
@@ -2387,7 +2387,7 @@ html.mca-reduced #setup .su-stage{ position:relative; top:0; height:auto; min-he
       <ol class="pe-loop" aria-label="How an AI agent works">
         <li>Set a goal</li><li>Try a strategy</li><li>Check</li><li>Adjust</li>
       </ol>
-      <a class="mca-link pe-learn__a" href="https://github.com/mattnupen/My-Classroom-Assistant/blob/main/content-templates/day-one-lesson-plan.md">Comes with a 15-minute day-one lesson <span class="mca-arrow" aria-hidden="true">↗</span></a>
+      <a class="mca-link pe-learn__a" href="https://gitlab.com/matt.nupen/my-classroom-assistant/-/blob/main/content-templates/day-one-lesson-plan.md">Comes with a 15-minute day-one lesson <span class="mca-arrow" aria-hidden="true">↗</span></a>
     </aside>
 
   </div>
@@ -3431,7 +3431,7 @@ html.mca-reduced #persona .pe-card{ will-change:auto; }
             <span class="rs-meter__label">Evidence strength: Good, with limits</span>
           </div>
           <p class="rs-meta">Gollwitzer &amp; Sheeran (2006)</p>
-          <a class="rs-foot" href="https://github.com/mattnupen/My-Classroom-Assistant/blob/main/brain/evidence-packs/reducing-missing-work.md">
+          <a class="rs-foot" href="https://gitlab.com/matt.nupen/my-classroom-assistant/-/blob/main/brain/evidence-packs/reducing-missing-work.md">
             <span class="rs-foot__cta"><b>See the research</b> <span aria-hidden="true">↗</span></span>
           </a>
         </article>
@@ -3700,7 +3700,7 @@ html.mca-reduced #research .rs-paper, html.mca-reduced #research .rs-card--front
 
   /* Each folder tab swaps in that goal's first card from the shipped research pack
      (brain/evidence-packs/), plus a draft sentence built from it. Keep these in step with the packs. */
-  var PACKS = "https://github.com/mattnupen/My-Classroom-Assistant/blob/main/brain/";
+  var PACKS = "https://gitlab.com/matt.nupen/my-classroom-assistant/-/blob/main/brain/";
   var GOALS = {
     missing: { label: "Monday’s slide", pre: "Open the doc you’re closest to finishing and write one sentence.", phrase: "Do it when you sit down Monday.", foot: "Draft · you run it",
       card: "Evidence-based strategy · Missing work", c1: "Turn every nudge into an ", hl: "if-then plan", c2: ".", lv: 2, strength: "Evidence strength: Good, with limits", meta: "Gollwitzer & Sheeran (2006)",
@@ -5654,9 +5654,9 @@ html.mca-reduced #research .rs-paper, html.mca-reduced #research .rs-card--front
             <span class="ft-tile" aria-hidden="true"><svg class="ft-solid" viewBox="0 0 20 20"><path d="M7.4 5.8v8.4c0 .6.6.9 1.1.6l6.3-4.2c.4-.3.4-.9 0-1.2L8.5 5.2c-.5-.3-1.1 0-1.1.6z"/></svg></span>
             <span class="ft-t">Try the demo</span>
           </a>
-          <a class="ft-link" href="https://github.com/mattnupen/My-Classroom-Assistant" target="_blank" rel="noopener" style="--tile:var(--note-sky);--r:2deg">
+          <a class="ft-link" href="https://gitlab.com/matt.nupen/my-classroom-assistant" target="_blank" rel="noopener" style="--tile:var(--note-sky);--r:2deg">
             <span class="ft-tile" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="6.2" cy="5.2" r="1.8"/><circle cx="6.2" cy="14.8" r="1.8"/><circle cx="13.8" cy="7.6" r="1.8"/><path d="M6.2 7v6M13.8 9.4c0 2.5-2.3 3-4.8 3.5-1.4.3-2.4.8-2.8 1.5"/></svg></span>
-            <span class="ft-t">GitHub<svg class="ft-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg><span class="mca-sr"> (opens in new tab)</span></span>
+            <span class="ft-t">GitLab<svg class="ft-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg><span class="mca-sr"> (opens in new tab)</span></span>
           </a>
           <a class="ft-link" href="setup/permissions/privacy-one-pager.html" style="--tile:var(--note-lilac);--r:-2deg">
             <span class="ft-tile" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3l5.4 2v4.3c0 3.4-2.3 6.1-5.4 7.4-3.1-1.3-5.4-4-5.4-7.4V5z"/><path d="M7.7 9.9l1.6 1.6 3-3.1"/></svg></span>
@@ -5674,7 +5674,7 @@ html.mca-reduced #research .rs-paper, html.mca-reduced #research .rs-card--front
 
       <!-- row 2: the fine print, in micro -->
       <div class="ft-base">
-        <p class="ft-m">Free and open source <span class="ft-dot" aria-hidden="true">·</span> <a class="ft-ml" href="https://github.com/mattnupen/My-Classroom-Assistant/blob/main/LICENSE">MIT License</a></p>
+        <p class="ft-m">Free and open source <span class="ft-dot" aria-hidden="true">·</span> <a class="ft-ml" href="https://gitlab.com/matt.nupen/my-classroom-assistant/-/blob/main/LICENSE">MIT License</a></p>
         <p class="ft-m">Made by a teacher <span class="ft-dot" aria-hidden="true">·</span> <a class="ft-ml" href="https://mattnupen.com">Matt Nupen</a></p>
         <p class="ft-m ft-m--end">Sample names on this page are made up.</p>
       </div>

@@ -26,11 +26,11 @@
       </nav>
 
       <div class="nv-right">
-        <!-- solid: GitHub steps aside as a quiet text link, left of the button -->
-        <a class="nv-link nv-link--out nv-gh-link" href="https://github.com/mattnupen/My-Classroom-Assistant" rel="noopener" tabindex="-1" aria-hidden="true">GitHub<svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
+        <!-- solid: GitLab steps aside as a quiet text link, left of the button -->
+        <a class="nv-link nv-link--out nv-gh-link" href="https://gitlab.com/matt.nupen/my-classroom-assistant" rel="noopener" tabindex="-1" aria-hidden="true">GitLab<svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
         <div class="nv-slot">
-        <!-- top: the slot holds GitHub as a plain text link, right-aligned on the column line -->
-        <a class="nv-chip" href="https://github.com/mattnupen/My-Classroom-Assistant" rel="noopener"><span>GitHub</span><svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
+        <!-- top: the slot holds GitLab as a plain text link, right-aligned on the column line -->
+        <a class="nv-chip" href="https://gitlab.com/matt.nupen/my-classroom-assistant" rel="noopener"><span>GitLab</span><svg class="nv-out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.4 3.5h4.1v4.1"/></svg></a>
       <div class="mca-copy nv-cta" data-copy-group>
         <button class="mca-btn mca-btn--primary mca-btn--sm mca-copy__btn nv-btn" type="button" data-copy-prompt tabindex="-1" aria-hidden="true">
           <span class="mca-copy__glyph" aria-hidden="true">
@@ -171,8 +171,8 @@
   transition:stroke-dashoffset var(--d-3) var(--ease-out), opacity 0s;
 }
 
-/* the right cluster: [GitHub text link (solid only)] [slot]. The slot is locked to the copy button's
-   width (set in JS) and holds either the GitHub chip (top, lift) or the copy button (solid), stacked
+/* the right cluster: [GitLab text link (solid only)] [slot]. The slot is locked to the copy button's
+   width (set in JS) and holds either the GitLab chip (top, lift) or the copy button (solid), stacked
    on one spot, so nothing else on the bar ever moves. */
 #nav .nv-right{ justify-self:end; display:flex; align-items:center; gap:6px; }
 #nav .nv-slot{ position:relative; margin-right:calc(var(--pad) - 9px); display:grid; justify-items:end; align-items:center; }
@@ -180,7 +180,7 @@
 #nav .nv-cta{ display:block; position:static; flex:none; gap:0; }
 #nav .nv-slot > .nv-cta{ justify-self:stretch; } /* fills the locked slot, so "Copied" never changes the width */
 
-/* GitHub, top state: a plain text link like the others (no ring, nothing boxed competes with the
+/* GitLab, top state: a plain text link like the others (no ring, nothing boxed competes with the
    hero's orange button). Its arrow ends exactly on the page column, in line with the hero's right edge. */
 #nav .nv-chip{
   position:relative; display:inline-flex; align-items:center; gap:4px; height:40px; padding:0 0 0 12px;
@@ -198,7 +198,7 @@
   transition:opacity 140ms var(--fill), transform 200ms var(--fill), visibility 0s linear 200ms;
 }
 
-/* GitHub, solid state: it steps into the link row, left of the button */
+/* GitLab, solid state: it steps into the link row, left of the button */
 #nav .nv-gh-link{
   visibility:hidden; opacity:0; transform:translateX(6px);
   transition:opacity 200ms var(--fill), transform 200ms var(--fill), visibility 0s linear 200ms, color var(--d-2), background-color var(--d-2);
@@ -263,7 +263,7 @@ html.mca-reduced #nav .nv-bar, html.mca-reduced #nav .nv-bar *, html.mca-reduced
   #nav .nv-right{ gap:4px; margin-left:12px; }
 }
 @media (max-width: 899px){
-  /* tablets keep GitHub, compact: the outbound arrow drops to save room */
+  /* tablets keep GitLab, compact: the outbound arrow drops to save room */
   #nav .nv-gh-link .nv-out, #nav .nv-chip .nv-out{ display:none; }
   #nav .nv-link{ padding:0 9px; }
 }
