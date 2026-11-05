@@ -63,7 +63,7 @@ This isn't just your AI — it's the class's. You pick the one challenge (missin
 - **The name and personality** — they name it and shape how it talks. (My class named theirs **Nolan.AI**.)
 - **The target** — once you have a starting number, the class helps set the number to aim for.
 
-From there it adapts to what the class wants — an ASL sign of the week, an Ojibwe word of the week, whatever adds a little variety. Students send anonymous messages through a Google Form; you strip any identifying info with the Feedback Cleaner and hand the AI the digest, and it uses that to adjust what it proposes next.
+From there it adapts to what the class wants — an ASL sign of the week, an Ojibwe word of the week, whatever adds a little variety. Students send anonymous messages through a Google Form; you strip any identifying info with the Survey Name Remover and hand the AI the digest, and it uses that to adjust what it proposes next.
 
 ## Where it came from
 
@@ -94,7 +94,7 @@ You open them through **Class Tools** (`local-tools/ClassAI-dashboard.html`) —
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="../images/student-cards.png" alt="Progress Cards — printable per-student cards listing missing work with checkboxes"><br><sub><b>Progress Cards</b> — one printable card per student: missing work with checkboxes, or a full color-coded progress snapshot.</sub></td>
+<td width="50%" valign="top"><img src="../images/student-cards.png" alt="Missing Work Cards — printable per-student cards listing missing work with checkboxes"><br><sub><b>Missing Work Cards</b> — one printable card per student: missing work with checkboxes, or a full color-coded progress snapshot.</sub></td>
 <td width="50%" valign="top"><img src="../images/app-studio.png" alt="App Studio — copy-paste prompts your AI uses to build new offline tools"><br><sub><b>App Studio</b> — when the included apps don't cover it, your AI builds the next tool from a copy-paste prompt.</sub></td>
 </tr>
 </table>
@@ -103,15 +103,15 @@ Included today:
 
 - **Class Tools.** Your home base, at the top of the sidebar. Shows your class goals, where the class is right now, and what your AI is trying. Every other app is one click from here.
 
-- **Progress Cards.** Print one card per student — either what they owe right now (missing work, with checkboxes) or how they're doing overall (every assignment, color-coded). Two-per-page; cut them and hand them out at the door.
+- **Missing Work Cards.** Print one card per student — either what they owe right now (missing work, with checkboxes) or how they're doing overall (every assignment, color-coded). Two-per-page; cut them and hand them out at the door.
 
 - **Parent Messages.** Write one short template per tier (struggling / steady / strong) and the app mail-merges it into per-student messages with each kid's name, period, grade, and missing assignments. Paste each one into ParentSquare, email, or whatever you use to reach families.
 
-- **Gradebook Analytics.** Drop in your gradebook and get a sortable per-student view — tiers, missing assignments, and patterns you wouldn't spot scrolling rows in PowerSchool.
+- **Missing Work List.** Drop in your gradebook and get a sortable per-student view — tiers, missing assignments, and patterns you wouldn't spot scrolling rows in PowerSchool.
 
-- **Class Pulse.** A name-free summary of how the whole class is doing — counts by tier, most-missed assignments, what changed since last week. Paste it into the chat (or download it into your pulses folder) and your AI reads it on Monday. Used weekly if your challenge is missing work.
+- **Weekly Count.** A name-free summary of how the whole class is doing — counts by tier, most-missed assignments, what changed since last week. Paste it into the chat (or download it into your pulses folder) and your AI reads it on Monday. Used weekly if your challenge is missing work.
 
-- **Feedback Cleaner.** Paste anonymous student feedback; it strips names and emails on your laptop and hands you a name-free digest to give your AI. Comes with a ready-to-use Google Form. Safe to use with real responses.
+- **Survey Name Remover.** Paste anonymous student feedback; it strips names and emails on your laptop and hands you a name-free digest to give your AI. Comes with a ready-to-use Google Form. Safe to use with real responses.
 
 - **Badges.** Make up your own badges (Most Improved, Best Question of the Week, whatever fits your class), pick students from the roster, and print bordered certificates two-per-page.
 
@@ -175,8 +175,8 @@ MyClassroomAssistant/
 │   ├── student-cards.html             ← drop in a gradebook, print per-student cards
 │   ├── parent-messages.html           ← per-tier templates, mail-merged into per-student messages
 │   ├── gradebook-analytics.html       ← drop in a gradebook, get a sortable per-student view
-│   ├── class-pulse.html               ← Class Pulse: drop in a gradebook, get a name-free weekly class summary
-│   ├── student-voice.html             ← Feedback Cleaner: paste anonymous feedback → a name-free digest
+│   ├── class-pulse.html               ← Weekly Count: drop in a gradebook, get a name-free weekly class summary
+│   ├── student-voice.html             ← Survey Name Remover: paste anonymous feedback → a name-free digest
 │   ├── badges.html                    ← define badges, award them, print bordered certificates
 │   ├── random-groups.html             ← balanced groups with a do-not-pair list and pair-history memory
 │   ├── app-studio.html                ← gallery of tools your AI can build, each with a copy-paste prompt

@@ -10,7 +10,7 @@ Teachers come to this because something hurts now. **The first move starts in we
 
 **The starting number is today's number:** the gradebook's count right now, a count from the last few weeks if one already exists (attendance usually does), or the teacher's honest estimate ("4 or 5 kids talk in a period"). If a quick count before the move is easy (time tomorrow's transition before you practice the new routine), take it, but never delay the move for it. With fewer than three starting numbers, the first check will be a rough read; say so once, in a few words, when the check comes up, not in the plan.
 
-**Where the number comes from:** Offline option, what the teacher types or the Class Pulse summary; Claude for Teachers option, whatever they share (work out the class total and save only that); either option, a tally the teacher keeps (keep daily times separate, don't average). Attendance: the week's absence count (and school days if short); save only the class percentage.
+**Where the number comes from:** Offline option, what the teacher types or the Weekly Count summary; Claude for Teachers option, whatever they share (work out the class total and save only that); either option, a tally the teacher keeps (keep daily times separate, don't average). Attendance: the week's absence count (and school days if short); save only the class percentage.
 
 Pick one number to watch and use the same one on the dashboard and slides (in notes home only if the teacher wants it).
 

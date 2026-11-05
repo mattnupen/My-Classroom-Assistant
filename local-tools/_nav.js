@@ -49,15 +49,15 @@ const ICONS = {
 // this when a new tool ships. The teacher's per-page customizations
 // live in localStorage and override this list on a per-page basis.
 const DEFAULT_APPS = [
-  { id: 'classai-dashboard',   label: 'Class Tools',         file: 'ClassAI-dashboard.html',   description: 'The home page: what each app does and how it fits with your chat', icon: 'home' },
-  { id: 'student-cards',       label: 'Progress Cards',      file: 'student-cards.html',       description: 'Print each student a card of what they still owe. Before a catch-up day.', icon: 'idcard' },
+  { id: 'classai-dashboard',   label: 'Home',                file: 'ClassAI-dashboard.html',   description: 'Your class at a glance, and how this all works', icon: 'home' },
+  { id: 'student-cards',       label: 'Missing Work Cards',  file: 'student-cards.html',       description: 'Print a card for each student that lists what they still owe. Before a catch-up day.', icon: 'idcard' },
   { id: 'parent-messages',     label: 'Parent Messages',     file: 'parent-messages.html',     description: 'A note home for every student from one template. Before conferences or report cards.', icon: 'mail' },
-  { id: 'gradebook-analytics', label: 'Gradebook Analytics', file: 'gradebook-analytics.html', description: 'Every student, sorted by missing work. When you want the full picture.', icon: 'chart' },
-  { id: 'class-pulse',         label: 'Class Pulse',         file: 'class-pulse.html',         description: 'Your weekly class summary for the chat, no names. Once a week, if your challenge is missing work.', icon: 'pulse' },
-  { id: 'student-voice',       label: 'Feedback Cleaner',    file: 'student-voice.html',       description: 'Takes names out of student survey answers. After a class survey.', icon: 'megaphone' },
+  { id: 'gradebook-analytics', label: 'Missing Work List',   file: 'gradebook-analytics.html', description: "Every student's missing work and grade in one private list, neediest first. Before you decide who to check in with.", icon: 'chart' },
+  { id: 'class-pulse',         label: 'Weekly Count',        file: 'class-pulse.html',         description: "Counts this week's missing work, with no names, so you can share it in your chat.", icon: 'pulse' },
+  { id: 'student-voice',       label: 'Survey Name Remover', file: 'student-voice.html',       description: 'Takes names out of student survey answers before you share them. After a class survey.', icon: 'megaphone' },
   { id: 'badges',              label: 'Badges',              file: 'badges.html',              description: 'Print certificates for effort and comebacks. On celebration days.', icon: 'award' },
   { id: 'random-groups',       label: 'Random Groups',       file: 'random-groups.html',       description: 'Fair groups that keep chosen students apart. Before group work.', icon: 'users' },
-  { id: 'app-studio',          label: 'App Studio',          file: 'app-studio.html',          description: 'Ideas for new apps your AI can build. When you wish a tool existed.', icon: 'build' },
+  { id: 'app-studio',          label: 'App Studio',          file: 'app-studio.html',          description: 'Ideas for new apps Claude can build for your class. When you wish a tool existed.', icon: 'build' },
   { id: 'demo-semester',       label: 'Demo Semester',       file: 'demo-semester.html',       description: 'A made-up class through a whole term. Before you start, to see how it works.', icon: 'book' }
 ];
 
@@ -149,7 +149,7 @@ function loadState() {
     // my-classroom/ folder absent) and refresh the rest from the file, so a
     // renamed label shows up without the teacher clearing their settings.
     // Shipped tools refresh the same way from DEFAULT_APPS, so a relabelled
-    // tool (say, "Home" → "Class Tools") updates for teachers who reordered.
+    // tool (say, "Class Pulse" → "Weekly Count") updates for teachers who reordered.
     const mineById = new Map(mine.map(a => [a.id, a]));
     const shippedById = new Map(DEFAULT_APPS.map(a => [a.id, a]));
     const stillExists = a => !a.teacher || mineById.has(a.id);
@@ -187,6 +187,57 @@ function saveState(state) {
 }
 
 let state = loadState();
+
+// ---- Where this page is open --------------------------------------------
+// The same pages open in very different places: double-clicked from the
+// classroom folder into a web browser (the usual way), beside the chat in the
+// Claude desktop app (#panel), inside Claude some other way, or as the
+// project website's preview. classToolsWhere() works out which, from the
+// page alone (no network), so each page can say the right plain words.
+// The dashboard also reads my-classroom/where-you-chat.js (written by the AI)
+// for the other half: where the teacher chats with their AI.
+function classToolsWhere() {
+  const ua = navigator.userAgent || '';
+  const proto = location.protocol;
+  const host = location.hostname || '';
+  let framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  const onThisComputer = proto === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host);
+  const inClaudeApp = /\bClaude\/\d/.test(ua) || /Electron\//.test(ua);
+  const onClaudeSite = /(^|\.)claude\.ai$|(^|\.)claudeusercontent\.com$|(^|\.)anthropic\.com$/.test(host);
+  let place;
+  if (location.hash === '#panel') place = 'claude-panel';
+  else if (inClaudeApp || onClaudeSite || (framed && !onThisComputer)) place = 'inside-claude';
+  else if (onThisComputer) place = framed ? 'inside-claude' : 'browser';
+  else place = 'web-preview';
+  let os = 'other';
+  if (/CrOS/.test(ua)) os = 'chromebook';
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) os = 'ipad';
+  else if (/Android/.test(ua)) os = 'android';
+  else if (/Mac/.test(ua)) os = 'mac';
+  else if (/Win/.test(ua)) os = 'windows';
+  else if (/Linux/.test(ua)) os = 'linux';
+  let storage = true;
+  try { const k = '__ct_probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); } catch (e) { storage = false; }
+  return {
+    place, os, framed, storage,
+    offline: typeof navigator.onLine === 'boolean' ? !navigator.onLine : false,
+    mod: os === 'mac' || os === 'ipad' ? 'Cmd' : 'Ctrl',
+    finder: os === 'mac' ? 'Finder' : os === 'windows' ? 'File Explorer' : os === 'chromebook' ? 'the Files app' : 'your file browser'
+  };
+}
+window.classToolsWhere = classToolsWhere;
+
+// Plain steps for opening Class Tools in a web browser, for the computer in front of them.
+function classToolsOpenSteps(where) {
+  const w = where || classToolsWhere();
+  return [
+    'On the computer where you keep your classroom assistant folder, open that folder, then the folder called local-tools.',
+    'Double-click ClassAI-dashboard. It opens in your web browser.',
+    'Bookmark it so it\'s one click next time: press ' + w.mod + '+D.'
+  ];
+}
+window.classToolsOpenSteps = classToolsOpenSteps;
 
 (function injectUniversalNav() {
   const currentFile = (location.pathname.split('/').pop() || '').toLowerCase();
@@ -1049,8 +1100,37 @@ let state = loadState();
     if (overlayNav) overlayNav.classList.add('un-show');
   }
 
+  // A slim note at the top of an app when it isn't open in a normal web
+  // browser on this computer. The dashboard says this its own way.
+  function whereNote() {
+    if (/classai-dashboard\.html$/i.test(currentFile)) return;
+    const w = classToolsWhere();
+    let msg = '';
+    const handlesNames = !!document.querySelector('input[type=file], textarea');
+    if ((w.place === 'inside-claude' || w.place === 'claude-panel') && handlesNames) {
+      msg = '<strong>You\'re looking at this inside Claude.</strong> It works here with the made-up class. For your real class list, open Class Tools in your web browser, so names stay on this computer. ';
+    } else if (w.place === 'web-preview') {
+      msg = '<strong>This is a preview with made-up students.</strong> To use it with your class, download My Classroom Assistant and open it on your computer. ';
+    } else return;
+    const box = document.createElement('div');
+    box.className = 'un-where';
+    box.setAttribute('role', 'note');
+    box.innerHTML = msg;
+    if (w.place !== 'web-preview') {
+      const more = document.createElement('details');
+      more.innerHTML = '<summary>How?</summary><ol>' + classToolsOpenSteps(w).map(t => '<li>' + t + '</li>').join('') + '</ol>';
+      box.appendChild(more);
+    }
+    const css = document.createElement('style');
+    css.textContent = '.un-where{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:#FFF2C4;color:#14231F;font:500 15px/1.5 Figtree,system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(185,133,0,.25)}.un-where details{display:inline}.un-where summary{display:inline;cursor:pointer;font-weight:700;text-decoration:underline}.un-where ol{margin:8px 0 0;padding-left:22px}@media print{.un-where{display:none}}';
+    document.head.appendChild(css);
+    const main = document.querySelector('main') || document.querySelector('.main') || document.querySelector('.wrap');
+    if (main) main.insertBefore(box, main.firstChild); else document.body.appendChild(box);
+  }
+
   function mount() {
     renderSidebar();
+    whereNote();
     document.body.insertBefore(aside, document.body.firstChild);
 
     // Mobile top bar with a hamburger (hidden on desktop via CSS).

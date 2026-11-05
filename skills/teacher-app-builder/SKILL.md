@@ -20,7 +20,7 @@ The teacher may never have done anything like this. Talk like a colleague, not a
 Every app must follow all four, by construction:
 
 1. **One file.** A single `.html` file with its code and styles inside it. No build step, no other local files.
-2. **Nothing sent off the computer.** No network calls and no links or navigation that carry data. The one allowed outside address is the SheetJS script (`https://cdn.sheetjs.com`), which reads spreadsheets; it downloads code and sends nothing.
+2. **Nothing sent off the computer.** No network calls and no links or navigation that carry data. No outside addresses at all, not even for code: spreadsheets are read by the reader in `references/sheet-read.js`, pasted in, so the app works with no internet and inside the Claude app.
 3. **Nothing kept in the browser.** No `localStorage`, `sessionStorage`, `indexedDB`, or similar storage of anything the teacher loads.
 4. **Output only by printing, downloading, showing on screen, or copying.** No saving into the classroom folder, no file-system pickers, no `mailto:` links.
 
@@ -31,7 +31,9 @@ Two more, in both student-information options:
 
 ## Step 0 — Make sure you're in the classroom folder
 
-Apps are saved in `my-classroom/apps/`.
+Apps are saved in `my-classroom/apps/`, on the teacher's computer.
+
+- **Chatting on the web or in a Claude project** (no classroom folder in your own workspace, but device tools such as `device_bash` that reach the teacher's computer): the classroom folder is still the place. Write files there with the device tools (stage a file in, edit it, commit it back; or a careful in-place edit with `device_bash`), and read `app.html` back the same way for the check. Everything else here is unchanged. With no way to reach the folder, don't build: say *"I build these into your classroom folder, and I can't see it right now. Open the Claude app on that computer and ask me again."* Never hand over an app as a download or a page instead.
 
 - If `my-classroom/` exists: go on.
 - If the engine is here (`local-tools/`) but `my-classroom/` isn't: do step 0 of the First Session Protocol in `CLAUDE.md` quietly (copy `my-classroom.example/` to `my-classroom/` and record the version), then build the app. After the hand-off, offer the setup once, as `CLAUDE.md` says for a teacher who opens with a task.
@@ -50,7 +52,7 @@ Follow `references/conversation-flow.md`. It ends with a plain one-paragraph des
 2. Read `references/scaffold-base.html`. It already has the house look (the dark `.app-hero` header, the app colors, a script wrapped in an IIFE). Don't restyle it. Fill the slots:
    - `{{TITLE}}` → the app's name
    - `{{INTRO}}` → one plain sentence on what it does, ending " Nothing leaves your computer."
-   - `{{SHEETJS_SLOT}}` → only if the app reads a spreadsheet: `<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>`. Otherwise leave the comment.
+   - `{{SHEET_READER_SLOT}}` → only if the app reads a spreadsheet: the whole block from `references/sheet-read.js`, unchanged, which gives you `await readSheetRows(file)`. Otherwise leave the comment.
    - `{{BACK_LINK}}` → leave as is. Generated apps don't load `_nav.js`.
    - `{{EXTRA_STYLES_SLOT}}` → small per-app CSS only. No new color variables. Reach for the scaffold's own pieces first (`.dropzone`, `.actions`, `.hint`, `.status-ok` / `.status-error`, `.output-block`, `.table-wrap` + `.data-table`, `.pill`) and its color variables, never hard-coded colors.
    - `{{BODY_SLOT}}` / `{{LOGIC_SLOT}}` → the example's BODY and LOGIC sections, adapted to this app.
@@ -72,7 +74,7 @@ Write `my-classroom/apps/<name>/spec.md`: the confirmed description from Step 1,
 
 ## Step 5 — Add it to the sidebar
 
-Follow `references/my-apps-upsert.md` exactly: a Read → edit → Write of `my-classroom/my-apps.js` using only the Read and Write tools (no shell). Never touch `local-tools/_nav.js` — updates replace it, and the app would disappear.
+Follow `references/my-apps-upsert.md` exactly: a Read → edit → Write of `my-classroom/my-apps.js` using only the Read and Write tools (no shell), or their device-tool equivalents when you reach the folder through the Claude app (see below). Never touch `local-tools/_nav.js` — updates replace it, and the app would disappear.
 
 ## Step 6 — Hand it over
 

@@ -12,7 +12,7 @@ If none of the five fits, build a new card and pack with `../evidence-engine.md`
 
 **One challenge, all year.** A card isn't used once and thrown away. A season (4–6 weeks) is two or three moves, then a finale. After the finale, the class keeps the same challenge by default and starts the next move. The deck only comes back out if the teacher decides the challenge is done or wrong for the class.
 
-**The finale (every card).** In the last week of a season, make the scoreboard (from `content-templates/season-snapshot.jsx`): the starting number, then each week, class totals only. Then run a three-question class look-back as a short anonymous survey, with the answers put through the Feedback Cleaner app to take out names: *What actually helped? What did we ignore? What should [AI name] do differently?* Add one class-story entry. Say out loud that a near miss is a fine result. Then decide the next move together.
+**The finale (every card).** In the last week of a season, make the scoreboard (from `content-templates/season-snapshot.jsx`): the starting number, then each week, class totals only. Then run a three-question class look-back as a short anonymous survey, with the answers put through the Survey Name Remover app to take out names: *What actually helped? What did we ignore? What should [AI name] do differently?* Add one class-story entry. Say out loud that a near miss is a fine result. Then decide the next move together.
 
 ---
 

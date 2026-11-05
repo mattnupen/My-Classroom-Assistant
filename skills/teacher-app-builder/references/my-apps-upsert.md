@@ -4,7 +4,7 @@ After the safety check passes, register the new app in `my-classroom/my-apps.js`
 
 **Never write to `local-tools/_nav.js`.** That file is engine-owned and is replaced wholesale on a project update; anything you put there is destroyed the first time the teacher updates. `my-classroom/` is the half that survives. That is the entire reason this file exists.
 
-**No shell, no `jq`, no JSON parsing** — uses only the standard Read and Write tools, so it behaves identically in Claude Code and Cowork.
+**No shell, no `jq`, no JSON parsing** — uses only the standard Read and Write tools, so it behaves identically in Claude Code and Cowork. On the web or in a Claude project, where you reach the folder through the Claude app, do the same Read → edit → Write by staging the file in (`device_stage_files`), editing your copy, and committing it back (`device_commit_files`).
 
 ## Preconditions
 

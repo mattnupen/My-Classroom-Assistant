@@ -17,7 +17,7 @@
 What the answers point to: take-home work missing → the plans get class time to happen in; "don't know how to start" → each plan names the exact first step; "out a lot" → the counselor first for those kids, and say attendance is parked; a handful → the check-ins are the heart of the week; a lot → lead with the whole-class plan cards. Reminders they already give aren't a strategy to add.
 
 **The number to watch.** Total missing assignments, all their classes together, once a week. Also get how many kids have 3 or more missing: that's who the teacher helps first, not a second score.
-- *Offline option:* the teacher reads both off the gradebook and types them (a couple of minutes). The first time, three numbers: the total, how many have 3 or more, and whether anyone has turned in nothing at all (about 2 minutes a class; say the total for their number of classes). Class Pulse can count them, but only mention it if they ask for a faster way.
+- *Offline option:* the teacher reads both off the gradebook and types them (a couple of minutes). The first time, three numbers: the total, how many have 3 or more, and whether anyone has turned in nothing at all (about 2 minutes a class; say the total for their number of classes). Weekly Count can count them, but only mention it if they ask for a faster way.
 - *Claude for Teachers option:* share the gradebook, and the AI works out and saves the class totals only.
 
 **Evidence:** `brain/evidence-packs/reducing-missing-work.md`

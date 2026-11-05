@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Class Pulse — Class Tools</title>
+<title>Weekly Count — Class Tools</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
   /* Chalk & Marker: ink on warm paper, one orange marker that only points.
      Fonts come from _nav.js (@font-face, bundled, no internet needed). */
@@ -211,8 +210,8 @@
   <header class="app-hero">
     <span class="app-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 7 12 10 4 14 20 17 12 21 12"/></svg></span>
     <div class="app-hero-text">
-      <h1>Class Pulse</h1>
-      <h2>Turns your gradebook into a weekly class summary with no names, for your AI. Quickest way: drop your gradebook in Step 1, click Generate, then Copy. The defaults are fine.</h2>
+      <h1>Weekly Count</h1>
+      <h2>Counts this week's missing work from your gradebook, with no names, so you can paste it into your chat. Drop your gradebook in, click Count, then Copy.</h2>
     </div>
   </header>
 
@@ -296,7 +295,7 @@
   <section class="step disabled" id="step-generate">
     <h2>Step 2 &mdash; Make the summary</h2>
     <div class="actions">
-      <button class="primary" id="btn-generate">Generate</button>
+      <button class="primary" id="btn-generate">Count</button>
       <button class="secondary" id="btn-reset">Start over</button>
     </div>
   </section>
@@ -338,7 +337,7 @@
 
     <div class="output-area">
       <h2>For next week's comparison <span class="pill snapshot">optional</span></h2>
-      <p class="subtitle">This small file comes back to <em>this page</em> next week (under <em>Optional settings</em>, &ldquo;Compare to last week&rdquo;), so the summary can show what changed. It's for Class Pulse, not your AI &mdash; keep it in Documents or anywhere handy, <strong>not</strong> in the pulses folder.</p>
+      <p class="subtitle">This small file comes back to <em>this page</em> next week (under <em>Optional settings</em>, &ldquo;Compare to last week&rdquo;), so the summary can show what changed. It's for Weekly Count, not your AI &mdash; keep it in Documents or anywhere handy, <strong>not</strong> in the pulses folder.</p>
       <button class="primary" id="btn-save-snapshot">Download comparison file</button>
     </div>
 
@@ -360,6 +359,205 @@ const DEMO_MARK = "DEMO CLASS — made-up students, practice only. Don't record.
 const DEMO_LABEL = 'Demo class (made up)';
 
 const $ = sel => document.querySelector(sel);
+
+// ===== BEGIN canonical sheet-read (byte-identical to lib/sheet-read.js) =====
+function readSheetRows(file) {
+  const name = String((file && file.name) || '').toLowerCase();
+  if (/\.(xls|ods|numbers)$/.test(name)) {
+    return Promise.reject(new Error('That kind of spreadsheet can\'t be opened here. In your gradebook, download it as CSV (or open it and choose Save As, then CSV), and drop that in instead.'));
+  }
+  return _sheetBytes(file).then(buf => {
+    const bytes = new Uint8Array(buf);
+    const isZip = bytes.length > 3 && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04;
+    if (isZip) return _xlsxGrid(bytes).then(_gridToRows);
+    if (bytes.length > 7 && bytes[0] === 0xD0 && bytes[1] === 0xCF) {
+      throw new Error('That looks like an older Excel file. In your gradebook, download it as CSV (or open it and choose Save As, then CSV), and drop that in instead.');
+    }
+    let text = new TextDecoder('utf-8').decode(bytes);
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    return _gridToRows(_csvGrid(text));
+  });
+}
+
+function _sheetBytes(file) {
+  if (file && typeof file.arrayBuffer === 'function') return file.arrayBuffer();
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error('Couldn\'t open that file.'));
+    r.readAsArrayBuffer(file);
+  });
+}
+
+// CSV/TSV text -> array of rows of strings. Handles quotes, "" escapes, and
+// newlines inside quotes. The delimiter is whichever of , ; or tab the header uses most.
+function _csvGrid(text) {
+  const firstLine = text.split(/\r?\n/, 1)[0] || '';
+  const count = ch => firstLine.split(ch).length - 1;
+  const delim = [',', '\t', ';'].reduce((best, ch) => count(ch) > count(best) ? ch : best, ',');
+  const grid = [];
+  let row = [], field = '', inQuotes = false, i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        inQuotes = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if (c === '"' && field === '') { inQuotes = true; i++; continue; }
+    if (c === delim) { row.push(field); field = ''; i++; continue; }
+    if (c === '\r' || c === '\n') {
+      row.push(field); grid.push(row); row = []; field = '';
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      i++; continue;
+    }
+    field += c; i++;
+  }
+  if (field !== '' || row.length) { row.push(field); grid.push(row); }
+  return grid.map(r => r.map(_csvValue));
+}
+
+// A CSV cell the way a spreadsheet sees it: numbers and percents become numbers.
+function _csvValue(s) {
+  const t = s.trim();
+  if (t === '') return '';
+  if (/^[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?$/.test(t)) return Number(t);
+  if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return Number(t.replace(/,/g, ''));
+  const pct = t.match(/^([-+]?(\d+(\.\d*)?|\.\d+))\s*%$/);
+  if (pct) return Number(pct[1]) / 100;
+  if (/^true$/i.test(t)) return true;
+  if (/^false$/i.test(t)) return false;
+  return s;
+}
+
+// Grid -> row objects keyed by the first row, like sheet_to_json with defval ''.
+function _gridToRows(grid) {
+  const isBlank = r => !r || r.every(v => v === '' || v == null);
+  let start = 0;
+  while (start < grid.length && isBlank(grid[start])) start++;
+  if (start >= grid.length) return [];
+  const width = grid.reduce((w, r) => Math.max(w, r ? r.length : 0), 0);
+  const seen = {};
+  const headers = [];
+  for (let c = 0; c < width; c++) {
+    const raw = grid[start][c];
+    let h = (raw === '' || raw == null) ? '__EMPTY' : String(raw);
+    if (seen[h] != null) { seen[h]++; h = h + '_' + seen[h]; } else seen[h] = 0;
+    headers.push(h);
+  }
+  const rows = [];
+  for (let r = start + 1; r < grid.length; r++) {
+    if (isBlank(grid[r])) continue;
+    const obj = {};
+    for (let c = 0; c < width; c++) {
+      const v = grid[r][c];
+      obj[headers[c]] = (v == null) ? '' : v;
+    }
+    rows.push(obj);
+  }
+  return rows;
+}
+
+// .xlsx -> grid of the first sheet. An .xlsx is a zip of XML files; the
+// browser's own DecompressionStream unzips it, so nothing is downloaded.
+function _xlsxGrid(bytes) {
+  const files = _zipEntries(bytes);
+  const text = path => files[path] ? _inflate(bytes, files[path]).then(b => new TextDecoder('utf-8').decode(b)) : Promise.resolve('');
+  return Promise.all([text('xl/workbook.xml'), text('xl/_rels/workbook.xml.rels'), text('xl/sharedStrings.xml')]).then(([wb, rels, ss]) => {
+    const first = (wb.match(/<(?:\w+:)?sheet\b[^>]*>/) || [''])[0];
+    const rid = (first.match(/\br:id="([^"]+)"/) || first.match(/\bid="([^"]+)"/) || [])[1];
+    let target = '';
+    if (rid) {
+      const rel = (rels.match(new RegExp('<Relationship\\b[^>]*\\bId="' + rid + '"[^>]*>')) || [''])[0];
+      target = (rel.match(/\bTarget="([^"]+)"/) || [])[1] || '';
+    }
+    let path = target ? (target.startsWith('/') ? target.slice(1) : 'xl/' + target.replace(/^\.\//, '')) : '';
+    if (!files[path]) path = Object.keys(files).filter(p => /^xl\/worksheets\/[^/]+\.xml$/.test(p)).sort()[0];
+    if (!path) throw new Error('Couldn\'t find a sheet in that file.');
+    const strings = [];
+    (ss.match(/<si\b[\s\S]*?<\/si>/g) || []).forEach(si => {
+      const noPhonetic = si.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+      strings.push((noPhonetic.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []).map(t => _xmlText(t.replace(/^<t\b[^>]*>|<\/t>$/g, ''))).join(''));
+    });
+    return text(path).then(sheet => {
+      const grid = [];
+      const cellRe = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+      let m, nextRow = 0, nextCol = 0, lastRow = -1;
+      while ((m = cellRe.exec(sheet))) {
+        const attrs = m[1], inner = m[2] || '';
+        const ref = (attrs.match(/\br="([A-Z]+)(\d+)"/) || []);
+        let row, col;
+        if (ref[1]) {
+          col = ref[1].split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+          row = Number(ref[2]) - 1;
+        } else {
+          row = nextRow; col = nextCol;
+        }
+        if (row !== lastRow) { lastRow = row; }
+        nextRow = row; nextCol = col + 1;
+        const type = (attrs.match(/\bt="([^"]+)"/) || [])[1] || 'n';
+        const v = (inner.match(/<v\b[^>]*>([\s\S]*?)<\/v>/) || [])[1];
+        let value = '';
+        if (type === 's') value = v != null ? (strings[Number(v)] != null ? strings[Number(v)] : '') : '';
+        else if (type === 'inlineStr') value = (inner.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []).map(t => _xmlText(t.replace(/^<t\b[^>]*>|<\/t>$/g, ''))).join('');
+        else if (type === 'str' || type === 'e') value = v != null ? _xmlText(v) : '';
+        else if (type === 'b') value = v === '1';
+        else value = (v != null && v !== '') ? Number(v) : '';
+        (grid[row] = grid[row] || [])[col] = value;
+      }
+      for (let r = 0; r < grid.length; r++) grid[r] = grid[r] || [];
+      return grid;
+    });
+  });
+}
+
+function _xmlText(s) {
+  return String(s).replace(/&(#x[0-9a-f]+|#\d+|lt|gt|amp|quot|apos);/gi, (all, e) => {
+    const k = e.toLowerCase();
+    if (k === 'lt') return '<'; if (k === 'gt') return '>'; if (k === 'amp') return '&';
+    if (k === 'quot') return '"'; if (k === 'apos') return '\'';
+    return String.fromCodePoint(k[1] === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+  });
+}
+
+// The zip's table of contents: { 'xl/workbook.xml': { method, offset, size } }.
+function _zipEntries(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('That file looks damaged. Try downloading it from your gradebook again.');
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const out = {};
+  for (let n = 0; n < count; n++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const size = dv.getUint32(p + 20, true);
+    const nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
+    const local = dv.getUint32(p + 42, true);
+    const fname = new TextDecoder('utf-8').decode(bytes.subarray(p + 46, p + 46 + nameLen));
+    out[fname] = { method, size, local };
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+
+function _inflate(bytes, entry) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const start = entry.local + 30 + dv.getUint16(entry.local + 26, true) + dv.getUint16(entry.local + 28, true);
+  const data = bytes.subarray(start, start + entry.size);
+  if (entry.method === 0) return Promise.resolve(data);
+  if (entry.method !== 8 || typeof DecompressionStream === 'undefined') {
+    return Promise.reject(new Error('This browser can\'t open Excel files. In your gradebook, download it as CSV instead, and drop that in.'));
+  }
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Response(stream).arrayBuffer().then(b => new Uint8Array(b));
+}
+// ===== END canonical sheet-read =====
 
 // ===== BEGIN canonical gradebook-parse (byte-identical to lib/gradebook-parse.js) =====
 const _EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -543,15 +741,9 @@ function setupDropzone(zoneId, inputId, handler) {
 
 function loadGradebook(file, which) {
   const statusEl = $('#status-current');
-  const isCSV = /\.csv$/i.test(file.name);
-  const reader = new FileReader();
-  reader.onload = e => {
+  readSheetRows(file).then(rows => ({ rows }), err => ({ err })).then(({ rows, err }) => {
     try {
-      const wb = isCSV
-        ? XLSX.read(e.target.result, { type: 'string' })
-        : XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+      if (err) throw err;
       if (!rows.length) throw new Error('No rows found in the first sheet.');
       const headers = Object.keys(rows[0]);
       const ppIndex = findPointsPossibleRowIndex(rows);
@@ -572,9 +764,7 @@ function loadGradebook(file, which) {
       statusEl.style.display = 'flex';
       statusEl.textContent = `Could not read this file: ${err.message}`;
     }
-  };
-  if (isCSV) reader.readAsText(file, 'UTF-8');
-  else reader.readAsArrayBuffer(file);
+  });
 }
 
 function loadPreviousSnapshot(file) {
@@ -583,7 +773,7 @@ function loadPreviousSnapshot(file) {
   reader.onload = e => {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (!parsed.periods || !parsed.date) throw new Error('Not a Class Pulse comparison file.');
+      if (!parsed.periods || !parsed.date) throw new Error('Not a Weekly Count comparison file.');
       previousSnapshot = parsed;
       statusEl.classList.remove('error');
       statusEl.style.display = 'flex';
@@ -826,7 +1016,7 @@ function buildPulseMarkdown() {
   const label = ($('#pulse-label').value || '').trim();
   const out = [];
   if (lastSnapshot.demo) { out.push(`# ${DEMO_MARK}`); out.push(''); }
-  out.push(`# Class Pulse — ${lastSnapshot.date}`);
+  out.push(`# Weekly Count — ${lastSnapshot.date}`);
   if (label) out.push(`**Class:** ${label}`);
   out.push('');
   out.push('*Name-free aggregate, generated in the teacher\'s browser. Counts, tiers, and assignment totals only — no student names and no per-student rows, by construction.*');
@@ -901,11 +1091,31 @@ function saveSnapshot() {
 }
 
 // ---------- Copy ----------
+// Copy that also works where the clipboard is locked (inside Claude, for one):
+// falls back to the browser's older copy command. Resolves true when it copied.
+function copyPlain(text) {
+  const fallback = () => {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    return ok;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+  }
+  return Promise.resolve(fallback());
+}
 function copyText(text, confirmId) {
-  navigator.clipboard.writeText(text).then(() => {
+  copyPlain(text).then(ok => {
     const el = document.getElementById(confirmId);
+    if (!ok) { el.dataset.was = el.dataset.was || el.textContent; el.textContent = 'Select the text and press Cmd+C (Ctrl+C on Windows)'; }
+    else if (el.dataset.was) el.textContent = el.dataset.was;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 1500);
+    setTimeout(() => el.classList.remove('show'), ok ? 1500 : 5000);
   });
 }
 

@@ -2,7 +2,7 @@
   PATTERN: sortable-list
   Use when the teacher wants an on-screen table they can sort and search, no printing.
   Body and logic blocks plug into the scaffold's {{BODY_SLOT}} and {{LOGIC_SLOT}}.
-  Needs the SheetJS script in {{SHEETJS_SLOT}}.
+  Needs references/sheet-read.js in {{SHEET_READER_SLOT}}.
 -->
 
 <!-- BODY -->
@@ -15,6 +15,7 @@
   </label>
   <button class="secondary" id="btn-practice">Try it with a made-up class</button>
   <p class="privacy-note">Your file stays on this computer. Nothing is saved or sent.</p>
+  <p id="loaded-note" class="status-error" hidden></p>
 </section>
 
 <section class="step screen-only" id="filters" hidden>
@@ -42,6 +43,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&
 let rows = [];     // in memory only — never saved
 let headers = [];
 function loaded(newRows) {
+  document.getElementById('loaded-note').hidden = true;
   rows = newRows.slice();
   headers = Object.keys(rows[0] || {});
   render();
@@ -51,8 +53,14 @@ function loaded(newRows) {
 document.getElementById('file-input').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  loaded(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]));
+  let read;
+  try { read = await readSheetRows(file); }
+  catch (err) {
+    const note = document.getElementById('loaded-note');
+    note.textContent = err.message; note.hidden = false;
+    return;
+  }
+  loaded(read);
 });
 document.getElementById('btn-practice').addEventListener('click', () => loaded(PRACTICE_ROWS));
 document.getElementById('filter-text').addEventListener('input', render);

@@ -79,21 +79,21 @@ so I can redirect you if I had a different one in mind.
 
 > 🖥️ **Offline app step:**
 
-1. From the Class Tools sidebar, open **Class Pulse**.
+1. From the Class Tools sidebar, open **Weekly Count**.
 2. Drag in your gradebook (`.xlsx` or `.csv`). Everything is read in your browser — nothing uploads.
-3. Click **Generate**. (The defaults are fine. **Optional settings** lets you change where the lines fall: Strong = nothing missing, Steady = 1–2, Struggling = 3 or more.)
+3. Click **Count**. (The defaults are fine. **Optional settings** lets you change where the lines fall: Strong = nothing missing, Steady = 1–2, Struggling = 3 or more.)
 4. Click **Copy** next to "This week's summary." That copied text is class totals only — counts and most-missed assignments, **zero names, zero individual grades.**
 
-(Optional: click **Download comparison file**. Drop it back into Class Pulse next week and the summary will show what changed, like "Strong: 6 → 8 (+2)." Save it somewhere *outside* this folder.)
+(Optional: click **Download comparison file**. Drop it back into Weekly Count next week and the summary will show what changed, like "Strong: 6 → 8 (+2)." Save it somewhere *outside* this folder.)
 
 Using **Load demo class** instead of your own gradebook? The summary is marked DEMO CLASS, so your AI will talk it through but won't save practice numbers to your dashboard. That's on purpose. Leave off the last two lines of the prompt.
 
 > 💬 **Cowork prompt** — paste this, then paste the copied summary where shown:
 
 ```
-Here's this week's Class Pulse summary (class totals only, no names):
+Here's this week's Weekly Count summary (class totals only, no names):
 
-[paste the summary you copied from Class Pulse here]
+[paste the summary you copied from Weekly Count here]
 
 Read this against our class goal. Tell me:
 1. In plain language, where is the class right now?
@@ -117,7 +117,7 @@ numbers, and show me the change before you save it.
 > 💬 **Cowork prompt** — paste this to get the card copy in your AI's voice:
 
 ```
-I'm about to print Missing Work cards for students using the Progress Cards app.
+I'm about to print Missing Work cards for students using the Missing Work Cards app.
 That app takes three pieces of text and mail-merges them onto each kid's card
 (it adds the names and their missing-assignment list locally — you won't see those).
 
@@ -134,7 +134,7 @@ Keep it warm and short. Give me two options for each so I can pick.
 
 > 🖥️ **Offline app step:**
 
-1. From the Class Tools sidebar, open **Progress Cards**.
+1. From the Class Tools sidebar, open **Missing Work Cards**.
 2. Drag in your gradebook (`.xlsx` or `.csv`).
 3. Choose **Missing Work** as the card type.
 4. Paste Claude's greeting, message, and footer into the "Personalize the message" fields.

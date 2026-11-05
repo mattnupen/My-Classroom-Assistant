@@ -15,7 +15,7 @@
 
 What the answers point to: a few kids out a lot → the counselor first for each, then a warm call home; "catch up on their own" → a simple welcome-back routine is the first win; records easy → the last three weeks are the starting numbers.
 
-**The number to watch. The percent of possible days attended, class-wide, for the week. It comes from your attendance system, not the gradebook, so Class Pulse can't make it. Type in how many absences your class had this week (and if it was a short week, how many days). Your AI works out the percentage. It takes about a minute.
+**The number to watch. The percent of possible days attended, class-wide, for the week. It comes from your attendance system, not the gradebook, so Weekly Count can't make it. Type in how many absences your class had this week (and if it was a short week, how many days). Your AI works out the percentage. It takes about a minute.
 
 **Be honest about the noise.** In a class of 25, one student's flu week moves this number by several points. The research effects below are much smaller than that (about 2% fewer absences across six recent trials), so this number can't show whether a move worked. Don't switch a move because the number stayed flat: follow "When the number can't show it" in `brain/challenge-cycle.md`. Say so when the line dips for reasons nobody controls.
 

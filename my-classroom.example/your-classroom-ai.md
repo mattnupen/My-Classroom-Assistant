@@ -4,7 +4,7 @@
 
 **Setup:** not started
 
-*(Your AI updates this as the first chat goes: `not started`, then `3 of 8 — next: …`, then `done`. If your students are voting on its name and voice, it reads `waiting on class vote` until you share the results; everything else works in the meantime.)*
+*(Your AI updates this as the first chat goes: `not started`, then `3 of 9 — next: …`, then `done`. If your students are voting on the goal or on its name and voice, it reads `waiting on class vote` until you share the results; everything else works in the meantime.)*
 
 **Offered so far:** none yet *(your AI notes what it has offered, like naming or the crisis card, and your answer, so it never asks twice)*
 
@@ -12,7 +12,7 @@
 
 ## Who names the AI
 
-Asked at the end of the first chat. Some teachers like the class to own it, which takes about 15 minutes of class and a vote. Others pick in a minute. Either way, your plan for the week doesn't wait for it.
+Asked early in the first chat, along with who picks the goal. Some teachers like the class to own it, which takes about 15 minutes of class and a vote. Others pick in a minute. Either way, your plan for the week doesn't wait for it.
 
 - **Option A — your students vote.** The name and voice stay blank until you share the results. Your AI gives you slides and a Google Form for the vote.
 - **Option B — you decide.** You pick now, from a starter persona (Otter, Spark, Sage) or your own idea.

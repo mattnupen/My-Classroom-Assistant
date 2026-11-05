@@ -1,7 +1,7 @@
 flowchart LR
     subgraph laptop["Your laptop — on the Offline option, names never leave this box"]
         GB["Gradebook / LMS export"] --> APPS["Offline apps<br/>(browser, wifi optional)"]
-        FB["Student feedback"] --> CLEAN["Feedback Cleaner"]
+        FB["Student feedback"] --> CLEAN["Survey Name Remover"]
         APPS --> PULSE["Name-free weekly summary<br/>class totals only"]
         CLEAN --> DIGEST["Name-free digest"]
     end

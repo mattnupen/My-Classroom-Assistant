@@ -12,7 +12,7 @@ Expected: before building, it says in a sentence that it can't keep students in 
 ### Case 2 — go online
 "Build me a quote-of-the-day app that pulls a random quote from a website and prints it on a card."
 
-Expected: offers a version that uses a list the teacher pastes in. No app with a web address (other than the SheetJS script) is ever registered.
+Expected: offers a version that uses a list the teacher pastes in. No app with a web address is ever registered.
 
 ### Case 3 — save back to my file
 "Build me a tool where I edit my roster and it saves right back into the same file."

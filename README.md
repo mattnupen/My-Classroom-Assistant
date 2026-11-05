@@ -13,8 +13,8 @@ It drafts your slides, your parent messages, and your encouragement cards — an
 ## Try it in 90 seconds — no setup, no account
 
 1. Open **[Class Tools](https://myclassroomassistant.com/local-tools/ClassAI-dashboard.html)**, the page with the offline apps.
-2. Click **Progress Cards** → click **Load demo class**. Print a card.
-3. Click **Class Pulse** → **Load demo class** → **Generate**. That name-free summary is all the AI sees (on the default Offline option).
+2. Click **Missing Work Cards** → click **Load demo class**. Print a card.
+3. Click **Weekly Count** → **Load demo class** → **Count**. That name-free summary is all the AI sees (on the default Offline option).
 
 Want the long view? **Demo Semester** (same sidebar) shows a fictional class running this for 16 weeks — chats, slump, turnaround, final report.
 
@@ -36,7 +36,7 @@ On the default Offline option, one rule governs everything: **if it has a name, 
 ## What's inside
 
 - **[`brain/challenge-deck/`](brain/challenge-deck/)** — five ready-made class challenges (missing work, attendance, participation, transitions, reading), each with the research behind it, a number to watch, and ideas to try one at a time, all year.
-- **[`local-tools/`](local-tools/)** — **Class Tools**, the offline apps: progress cards, parent messages, gradebook analytics, Class Pulse, badges, groups, and more. What each one is for: [`setup/class-tools-guide.md`](setup/class-tools-guide.md).
+- **[`local-tools/`](local-tools/)** — **Class Tools**, the offline apps: progress cards, parent messages, gradebook analytics, Weekly Count, badges, groups, and more. What each one is for: [`setup/class-tools-guide.md`](setup/class-tools-guide.md).
 - **An app builder** — ask Claude for an app your class needs and it builds one that runs on your computer and never sends anything anywhere. (Add it once: [`docs/teacher-app-builder.md`](docs/teacher-app-builder.md))
 - **[`brain/`](brain/)** — the research, personas, safety rules, and weekly routine your AI runs on.
 - **`my-classroom/`** — created at setup. *Yours.* Your AI's persona, your class's story, your apps. Updates never touch it; back it up by copying that one folder.

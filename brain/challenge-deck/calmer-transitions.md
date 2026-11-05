@@ -13,7 +13,7 @@
 
 What the answers point to: "it varies" or out loud only → one signal and posted steps, practiced; already a timer → check the routine is taught and practiced, not just announced; "not sure" → time it quietly tomorrow before anything changes.
 
-**The number to watch. Minutes lost on **one** chosen transition (entry, cleanup, the switch to stations, line-up), timed once a day on your phone. Start the clock when you give the signal. Stop it when the last student is *doing the next thing*, not when the room goes quiet. On Monday, type each day's time into the chat ("3:40, 3:10, 4:05, 3:25"). Don't average them: separate days give the check enough numbers to go on. Class Pulse can't make this one.
+**The number to watch. Minutes lost on **one** chosen transition (entry, cleanup, the switch to stations, line-up), timed once a day on your phone. Start the clock when you give the signal. Stop it when the last student is *doing the next thing*, not when the room goes quiet. On Monday, type each day's time into the chat ("3:40, 3:10, 4:05, 3:25"). Don't average them: separate days give the check enough numbers to go on. Weekly Count can't make this one.
 
 **Evidence:** `brain/evidence-packs/calmer-transitions.md` (The strongest research is from K–5. With older students, the moves are sensible, but less studied.)
 

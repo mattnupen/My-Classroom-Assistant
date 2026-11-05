@@ -15,9 +15,9 @@ The visual standard for the **teacher-facing tool pages** in `local-tools/` (Cla
 One consistent header — a dark **chalkboard sheet**, the same "Chalk & Marker" look as the homepage (`site-v2/design.md`) — opens every tool page:
 
 - A **sticky-note icon tile** on the left (the app's matching sidebar icon, on a yellow note).
-- The **app name as the `<h1>`** — the large text. Always the real app name (e.g., "Class Pulse"), never a tagline.
+- The **app name as the `<h1>`** — the large text. Always the real app name (e.g., "Weekly Count"), never a tagline.
 - A **one-line description as the `<h2>`** directly below it: what the tool is for, then **when** to use it ("Use it before group work.").
-- Optional: one **cream action button** on the right (e.g., Feedback Cleaner's "Need a form?").
+- Optional: one **cream action button** on the right (e.g., Survey Name Remover's "Need a form?").
 
 The CSS lives once in `local-tools/_nav.js` (class `.app-hero`), so pages only supply the markup and every page matches automatically. Put the header as the first child of the page's main content container so it inherits the page padding.
 
@@ -52,12 +52,12 @@ Teachers read every word, so use theirs:
 |---|---|
 | CSV / XLSX | your gradebook file (a .csv or Excel file) |
 | export | download — except when naming the gradebook's own **Export** button |
-| JSON, state file | memory file (Badges, Random Groups) · comparison file (Class Pulse) |
-| snapshot, pulse | weekly class summary (the app can keep its name, Class Pulse) |
+| JSON, state file | memory file (Badges, Random Groups) · comparison file (Weekly Count) |
+| snapshot, pulse | weekly class summary (the app can keep its name, Weekly Count) |
 | sandbox, fictional | demo class, made-up students |
 | tier | group (Strong / Steady / Struggling can stay) |
 
-**The first step is obvious.** Any tool that reads a gradebook opens with a drop zone that says "Drop your gradebook file here," a **Load demo class** button (the fictional `CLASSAI_DEMO` in `_nav.js`), and one hint: how to get the file from the gradebook. Anything the teacher hands to the chat gets numbered steps and a paste-it-instead fallback (see Class Pulse).
+**The first step is obvious.** Any tool that reads a gradebook opens with a drop zone that says "Drop your gradebook file here," a **Load demo class** button (the fictional `CLASSAI_DEMO` in `_nav.js`), and one hint: how to get the file from the gradebook. Anything the teacher hands to the chat gets numbered steps and a paste-it-instead fallback (see Weekly Count).
 
 ## Palette and type ("Chalk & Marker", shared with the homepage)
 
@@ -89,7 +89,7 @@ The shell (sidebar, header, buttons, Class Tools) uses the homepage's system fro
 Every local tool is one **static, offline HTML file**. It must:
 
 1. Be a single `.html` file — no build step.
-2. Make **no network calls** except the SheetJS CDN (`https://cdn.sheetjs.com`) when it needs to read `.xlsx`.
+2. Make **no network calls**, and load nothing from the internet. To read a `.csv` or `.xlsx`, paste in the reader block from `local-tools/lib/sheet-read.js` (the shipped tools and the app builder use the same one).
 3. **Never** store uploaded student data in `localStorage` / `sessionStorage` / `indexedDB`.
 4. **Never** write to the filesystem inside the project folder — output is print, an `<a download>` blob, on-screen, or copy to clipboard.
 

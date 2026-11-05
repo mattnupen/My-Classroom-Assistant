@@ -6,20 +6,20 @@ Run this on every app you build, before adding it to `my-classroom/my-apps.js`. 
 
 ## How
 
-1. Read the **whole** `app.html` from disk with the Read tool. Check what's actually there, not what you meant to write.
+1. Read the **whole** `app.html` from disk with the Read tool (or by staging it in with the device tools, when you reach the folder through the Claude app). Check what's actually there, not what you meant to write.
 2. For each check below, search for every listed string and note each match and your decision. Don't skip a string because you "know" you didn't use it.
 3. End with `CHECK: PASS` or `CHECK: FAIL` (with each problem's line and snippet) in your own reasoning.
 
 ## Check 1 — One file
 
 - The file ends in `.html`.
-- Nothing loads a local sibling file: no `<script src=` other than the SheetJS address, no `<link href=`, no `<iframe`, no `type="module"` scripts or `import` statements.
+- Nothing loads another file: no `<script src=` at all, no `<link href=`, no `<iframe`, no `type="module"` scripts or `import` statements.
 
 ## Check 2 — Nothing sent off the computer
 
 Search for: `http:` · `https:` · `//` at the start of a `src` or `href` · `fetch(` · `XMLHttpRequest` · `navigator.sendBeacon` · `EventSource` · `WebSocket` · `import(` · `window.open` · `location.href` · `location.assign` · `location.replace` · `<form` · `mailto:`
 
-The only allowed matches: the SheetJS `<script src="https://cdn.sheetjs.com/...">` tag, and the scaffold's Content-Security-Policy line (which names that same address). Anything else fails.
+No `http:` or `https:` address is allowed anywhere, including the Content-Security-Policy line (check it is exactly the scaffold's). A reader block from `references/sheet-read.js` is fine; it has no addresses. Anything else fails.
 
 ## Check 3 — Nothing kept in the browser
 

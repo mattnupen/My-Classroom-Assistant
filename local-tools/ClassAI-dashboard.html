@@ -107,26 +107,6 @@
   }
   .demo-stamp[hidden] { display: none; }
 
-  .hero-actions { position: relative; display: flex; align-items: center; gap: 12px; padding-bottom: 4px; }
-  .hero .demo-btn.hero-demo {
-    margin: 0; min-height: 52px; padding: 0 22px 0 18px; border-radius: 14px; gap: 10px;
-    background: var(--ink); color: var(--on-chalk); font-size: 16.5px; font-weight: 750;
-    box-shadow: var(--sh-2);
-  }
-  .hero .demo-btn.hero-demo svg { width: 20px; height: 20px; flex: none; }
-  .hero .demo-btn.hero-demo:hover { background: #1E3530; box-shadow: 0 2px 4px rgba(20,35,31,.14), 0 16px 28px -12px rgba(20,35,31,.45); }
-  .hero .demo-btn.hero-demo:focus-visible { box-shadow: var(--sh-2), var(--ring); }
-  .hero .demo-btn.hero-demo.is-on { background: var(--card); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--line-2); }
-  .hero .demo-btn.hero-demo.is-on:hover { box-shadow: var(--sh-2), inset 0 0 0 1px var(--line-2); }
-
-  /* the teacher's pen: a margin note that points at the button */
-  .hero-hint {
-    display: inline-flex; align-items: center; gap: 6px;
-    font: 650 25px/1 var(--f-hand); color: var(--orange-ink); transform: rotate(-3deg); white-space: nowrap;
-  }
-  .hero-hint svg { width: 40px; height: 24px; flex: none; margin-top: 4px; overflow: visible; }
-  .hero-hint svg path { fill: none; stroke: var(--orange); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
-
   /* aggregate class snapshot (demo): status pills, never names */
   .hero-chips { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
   .hero-chips[hidden] { display: none; }
@@ -140,64 +120,84 @@
   .chip.s-steady { --b: var(--sky); --bd: var(--sky-ink); }
   .chip.s-strug  { --b: var(--coral); --bd: var(--coral-ink); }
 
-  /* ---- "How Class Tools works": a sky-blue sheet (the homepage's setup colour).
-         Open for a new install, folded once the teacher's own cards exist. ---- */
-  .orient {
+  /* where this page is open, in a few words: small status chips under the title */
+  .where-chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .where-chips:empty { display: none; }
+  .wchip {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 12px; border-radius: 999px;
+    font: 650 13.5px/1.3 var(--f-body); color: var(--ink-2); background: var(--card);
+    box-shadow: var(--sh-1), inset 0 0 0 1px var(--line);
+  }
+  .wchip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--mint-ink); }
+  .wchip.w-warn::before { background: var(--sun-ink); }
+  .wchip.w-info::before { background: var(--sky-ink); }
+
+  /* ---- The guide: how to use this, three plain steps, for this teacher's setup.
+         Open until the class is running, then folded to one line. ---- */
+  .guide {
     background: var(--sky); border-radius: 24px; margin-bottom: 32px;
     box-shadow: inset 0 0 0 1px rgba(45,102,219,.10);
   }
-  .orient > summary {
+  .guide > summary {
     cursor: pointer; list-style: none; padding: 18px 22px; border-radius: 24px;
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     font: 700 20px/1.2 var(--f-display); letter-spacing: -.015em; font-variation-settings: "opsz" 24; color: var(--ink);
   }
-  .orient > summary::-webkit-details-marker { display: none; }
-  .orient > summary::before {
+  .guide > summary::-webkit-details-marker { display: none; }
+  .guide > summary::before {
     content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%;
     background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4.5l3.5 3.5L6 11.5' fill='none' stroke='%2314231F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
     box-shadow: var(--sh-1), inset 0 0 0 1px var(--line);
     transition: transform .25s var(--ease);
   }
-  .orient[open] > summary::before { transform: rotate(90deg); }
-  .orient > summary:hover::before { box-shadow: var(--sh-2), inset 0 0 0 1px var(--line-2); }
-  .orient > summary .orient-sum-hint { font: 500 15.5px/1.4 var(--f-body); letter-spacing: 0; color: var(--ink-3); }
-  .orient-body {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px;
-    padding: 2px 22px 24px 64px;
-  }
-  .orient-col h2 { margin: 0 0 6px; font: 700 17px/1.25 var(--f-display); letter-spacing: -.01em; font-variation-settings: "opsz" 24; color: var(--ink); }
-  .orient-col p { margin: 0 0 8px; font-size: 15.5px; color: var(--ink-2); max-width: 62ch; }
-  .orient-col p strong { color: var(--ink); }
-  .orient-wide { grid-column: 1 / -1; }
-  .orient-opt { border-top: 1px dashed rgba(45,102,219,.28); padding-top: 14px; margin-top: 6px; }
-  .orient-opt:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .orient-opt strong.opt-name { display: block; font: 750 15px/1.3 var(--f-body); color: var(--ink); margin-bottom: 10px; }
-  /* the loop, as three slips of paper joined by marker arrows */
-  ol.loop {
-    list-style: none; margin: 0 0 12px; padding: 0;
-    display: flex; flex-wrap: wrap; gap: 12px 44px; align-items: stretch;
-    counter-reset: loop;
-  }
-  ol.loop li {
-    counter-increment: loop; position: relative;
-    display: flex; align-items: center; gap: 10px; flex: 1 1 180px; max-width: 290px;
-    background: var(--card); border-radius: 12px; padding: 10px 14px 10px 12px;
+  .guide[open] > summary::before { transform: rotate(90deg); }
+  .guide > summary .guide-sum-hint { font: 500 15.5px/1.4 var(--f-body); letter-spacing: 0; color: var(--ink-3); }
+  .guide[open] > summary .guide-sum-hint { display: none; }
+  .guide-body { padding: 0 22px 22px 64px; }
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: step; max-width: 760px; }
+  ol.steps li {
+    counter-increment: step; display: flex; gap: 14px; align-items: flex-start;
+    background: var(--card); border-radius: 14px; padding: 12px 16px;
     box-shadow: var(--sh-1), inset 0 0 0 1px var(--line);
-    font: 600 14.5px/1.35 var(--f-body); color: var(--ink);
+    font: 550 16px/1.45 var(--f-body); color: var(--ink);
   }
-  ol.loop li::before {
-    content: counter(loop); flex: none; width: 24px; text-align: center;
+  ol.steps li::before {
+    content: counter(step); flex: none; width: 22px; text-align: center; margin-top: -2px;
     font: 700 28px/1 var(--f-hand); color: var(--orange-ink);
   }
-  ol.loop li + li::after {
-    content: ""; position: absolute; left: -38px; top: 50%; width: 32px; height: 20px; margin-top: -10px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M3 11.5c6.5-3.2 14-4 23-1.2M20.5 5.2l5.8 5.2-6.6 4.3' fill='none' stroke='%23FF5A1F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  ol.steps kbd, .panel-note kbd {
+    font: 600 13.5px/1 var(--f-mono); padding: 2px 6px; border-radius: 6px; background: var(--paper-2);
+    box-shadow: inset 0 -1.5px 0 var(--line-2), inset 0 0 0 1px var(--line); white-space: nowrap;
   }
-  .orient .where { font-size: 14.5px; color: var(--ink-3); margin: 0; }
-  .orient code {
-    font: 500 13px/1 var(--f-mono); background: var(--card); padding: 3px 7px; border-radius: 6px;
-    box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); white-space: nowrap;
+  .guide-note { margin: 14px 0 0; max-width: 70ch; font-size: 15.5px; color: var(--ink-2); }
+  .guide-note:empty { display: none; }
+  .guide a, .panel-note a { color: var(--sky-ink); font-weight: 700; }
+
+  /* ---- Your apps: a tile per app, its plain name and what it's for ---- */
+  .apps { margin-top: 40px; }
+  .apps-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .apps h2 { margin: 0; font: 750 26px/1.15 var(--f-display); letter-spacing: -.02em; font-variation-settings: "opsz" 48; color: var(--ink); }
+  .apps-sub { margin: 6px 0 0; font-size: 15.5px; color: var(--ink-3); }
+  .demo-btn {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--card); color: var(--ink); font: 700 15px/1 var(--f-body);
+    box-shadow: var(--sh-1), inset 0 0 0 1px var(--line-2);
   }
+  .demo-btn svg { width: 18px; height: 18px; flex: none; }
+  .demo-btn:hover { box-shadow: var(--sh-2), inset 0 0 0 1px var(--line-2); }
+  .demo-btn.is-on { background: var(--ink); color: var(--on-chalk); box-shadow: var(--sh-2); }
+  .app-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .app-tile {
+    display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; text-decoration: none;
+    background: var(--card); color: var(--ink); box-shadow: var(--sh-1), inset 0 0 0 1px var(--line);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .app-tile:hover { transform: translateY(-1px); box-shadow: var(--sh-2), inset 0 0 0 1px var(--line-2); }
+  .app-tile .ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--paper-2); color: var(--ink); }
+  .app-tile .ico svg { width: 19px; height: 19px; }
+  .app-tile strong { display: block; font: 700 16.5px/1.25 var(--f-display); letter-spacing: -.01em; }
+  .app-tile span.d { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--ink-3); }
+  .apps:has(.app-tiles:empty) .app-tiles { display: none; }
 
   /* ---- The desk of cards ---- */
   .grid {
@@ -350,17 +350,19 @@
   /* #panel: shown beside the chat in Cowork. The dashboard only, never the apps:
      anything that handles names runs in the teacher's own browser. */
   html.is-panel .universal-nav, html.is-panel .un-topbar, html.is-panel .un-overlay-nav,
-  html.is-panel .hero-actions, html.is-panel .orient { display: none !important; }
+  html.is-panel .guide, html.is-panel .apps { display: none !important; }
   html.is-panel body { margin-left: 0 !important; padding-top: 0 !important; }
   .panel-note { display: none; }
-  html.is-panel .panel-note { display: block; margin: 24px 0 0; font-size: 15px; color: var(--ink-3); }
+  html.is-panel .panel-note { display: block; margin: 28px 0 0; font-size: 15px; color: var(--ink-2); }
+  .panel-note p { margin: 0 0 6px; }
+  .panel-note ol { margin: 0; padding-left: 22px; }
 
   /* ---- motion: state changes only; honours reduced motion ---- */
   @media (prefers-reduced-motion: no-preference) {
     .card .ruler-line { transition: transform .9s var(--ease) .15s; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .grid, .orient > summary::before, .card .ruler-line { transition: none !important; }
+    .grid, .guide > summary::before, .card .ruler-line, .app-tile { transition: none !important; }
   }
 
   /* ---- responsive ---- */
@@ -373,25 +375,17 @@
   }
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
-    .hero-actions { flex-direction: row-reverse; justify-content: flex-end; flex-wrap: wrap-reverse; row-gap: 14px; }
-    .hero-hint { flex-direction: row-reverse; }
-    .hero-hint svg { transform: scaleX(-1); }
   }
   @media (max-width: 639px) {
     .main { padding: 22px 16px 48px; }
     .main::before { height: 320px; }
     .hero { margin-bottom: 26px; }
     .hero h1 { font-size: 34px; }
-    .hero-actions { flex-direction: column-reverse; flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
-    .hero-hint { margin-left: 26px; transform: rotate(-2deg); }
-    .hero-hint svg { transform: rotate(-90deg); width: 30px; margin: -6px 0 0; }
     .hero .hero-sub { font-size: 17px; }
-    .orient { border-radius: 20px; }
-    .orient > summary { padding: 16px; font-size: 18px; }
-    .orient-body { grid-template-columns: 1fr; padding: 0 16px 20px; }
-    ol.loop { flex-direction: column; gap: 26px; }
-    ol.loop li { max-width: none; flex: none; }
-    ol.loop li + li::after { left: 26px; top: -24px; margin-top: 0; transform: rotate(90deg); width: 26px; height: 18px; }
+    .guide { border-radius: 20px; }
+    .guide > summary { padding: 16px; font-size: 18px; }
+    .guide-body { padding: 0 14px 18px; }
+    .app-tiles { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; gap: 16px; }
     .card, .card.size-large, .card.size-medium, .card.size-small { grid-column: 1 / -1; grid-row: auto; }
     .card.is-note { transform: none; }
@@ -400,7 +394,7 @@
   /* ---- print (sidebar hidden by _nav.js print rule) ---- */
   @media print {
     body { background: white; }
-    .main::before, #error-banner, .hero-actions, .orient, .demo-stamp { display: none; }
+    .main::before, #error-banner, .guide, .apps, .where-chips, .demo-stamp { display: none; }
     .main { padding: 12px; }
     .grid { display: block; }
     .card { box-shadow: none; border: 1px solid #ccc; transform: none; page-break-inside: avoid; margin-bottom: 12px; }
@@ -413,50 +407,41 @@
 
   <section class="hero" id="hero">
     <div class="hero-text">
-      <span class="demo-stamp" id="demo-stamp" hidden>Made-up demo class</span>
+      <span class="demo-stamp" id="demo-stamp" hidden>Made-up class</span>
       <h1 id="dash-title">Class Tools</h1>
       <div class="hero-sub" id="dash-subtitle"></div>
       <div class="hero-chips" id="hero-chips" hidden></div>
-    </div>
-    <div class="hero-actions">
-      <span class="hero-hint" aria-hidden="true"><span id="hero-hint">A made-up class, mid-year</span><svg viewBox="0 0 40 24"><path d="M3 14c9-5 19-6.5 31-3.5M27.5 5.5l7 5.5-7.8 5"/></svg></span>
-      <button type="button" class="demo-btn hero-demo" id="btn-demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="btn-demo-label">See a demo class</span></button>
+      <div class="where-chips" id="where-chips"></div>
     </div>
   </section>
 
-  <details class="orient" id="orient" open>
-    <summary>How Class Tools works <span class="orient-sum-hint">— what this page is, and how it fits with your chat</span></summary>
-    <div class="orient-body">
-      <div class="orient-col">
-        <h2>What this is</h2>
-        <p>Your offline apps, in the sidebar. They read your gradebook, print cards, and draft notes home <strong>right on this computer</strong>. Nothing you open here is sent anywhere.</p>
-      </div>
-      <div class="orient-col">
-        <h2>Do this first</h2>
-        <p>Nothing yet. Your chat will send you to the one app you need, when you need it. Curious? Click <strong>See a demo class</strong> above, or open any app and click <strong>Load demo class</strong> (made-up students).</p>
-      </div>
-      <div class="orient-col orient-wide">
-        <h2>How this fits with your chat</h2>
-        <div class="orient-opt">
-          <strong class="opt-name">The Offline option (the usual way)</strong>
-          <ol class="loop">
-            <li>Once a week, tell your chat your number (no names)</li>
-            <li>Your AI helps with the one thing you're trying</li>
-            <li>Print the cards or messages here</li>
-          </ol>
-          <p>Missing work? Type the total missing and how many kids have 3 or more, or let <strong>Class Pulse</strong> count them from your gradebook.</p>
-        </div>
-        <div class="orient-opt">
-          <strong class="opt-name">The Claude for Teachers option</strong>
-          <p>If you use Claude for Teachers and your district has said it's okay, you can share student information in the chat directly. These apps are still the quickest way to print cards, make groups, and print badges.</p>
-        </div>
-      </div>
-      <p class="where orient-wide">Getting back here: open the <code>local-tools</code> folder in your classroom assistant folder and double-click <code>ClassAI-dashboard</code>. Can't find it? Search for ClassAI-dashboard in Finder (Mac) or File Explorer (Windows).</p>
+  <!-- How to use this, in plain steps, for wherever this page is open and
+       wherever the teacher chats with their AI. Filled in by renderGuide(). -->
+  <details class="guide" id="guide" open>
+    <summary><span id="guide-title">Get started</span> <span class="guide-sum-hint" id="guide-hint"></span></summary>
+    <div class="guide-body">
+      <ol class="steps" id="guide-steps"></ol>
+      <p class="guide-note" id="guide-note"></p>
     </div>
   </details>
 
   <div id="grid" class="grid"></div>
-  <p class="panel-note">To print cards or use your apps, open Class Tools in your web browser.</p>
+
+  <section class="apps" id="apps" aria-labelledby="apps-h">
+    <div class="apps-head">
+      <div>
+        <h2 id="apps-h">Your apps</h2>
+        <p class="apps-sub">They run on this computer. Student names you put in them never leave it.</p>
+      </div>
+      <button type="button" class="demo-btn" id="btn-demo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="btn-demo-label">See a made-up class</span></button>
+    </div>
+    <div class="app-tiles" id="app-tiles"></div>
+  </section>
+
+  <div class="panel-note" id="panel-note">
+    <p><strong>To print or use your apps, open Class Tools in your web browser.</strong></p>
+    <ol id="panel-steps"></ol>
+  </div>
 </main>
 
 <!--
@@ -464,7 +449,7 @@
 
   Where this page's cards come from, in order:
     1. my-classroom/dashboard-data.js (window.DASHBOARD_DATA) — the teacher's
-       real class, written by Claude Cowork. Wins whenever it's present.
+       real class, written by the teacher's AI. Wins whenever it's present.
     2. the inline #dashboard-data block below — the shipped welcome state, for
        a fresh install with no my-classroom/ folder yet. Leave it alone.
   #dashboard-demo-data is the fictional demo class behind the demo button and
@@ -480,92 +465,81 @@
      Engine updates never touch either one. -->
 <script src="../my-classroom/my-apps.js"></script>
 <script src="../my-classroom/dashboard-data.js"></script>
+<script src="../my-classroom/where-you-chat.js"></script>
 <script src="./_nav.js"></script>
 
 <script type="application/json" id="dashboard-data">
 {
   "title": "Class Tools",
-  "subtitle": "Your offline apps are in the sidebar. Your classroom AI doesn't have a name yet; that can be your students' job.",
-  "cards": [
-    {
-      "id": "welcome-start-here",
-      "size": "large",
-      "type": "checklist",
-      "title": "Start here — 10 minutes",
-      "body": [
-        { "text": "In Claude Cowork, open your classroom assistant folder and say hi. About 10 minutes of quick questions, then a plan for this week.", "done": false },
-        { "text": "Curious about the apps? Open Class Pulse → Load demo class → Generate. Made-up students, nothing to set up.", "done": false },
-        { "text": "Watch a whole term: Demo Semester, in the sidebar", "done": false }
-      ],
-      "tone": "good"
-    },
-    {
-      "id": "current-unit",
-      "size": "medium",
-      "type": "progress",
-      "title": "Current unit",
-      "body": "Your mission's progress shows up here once you're set up.",
-      "progress": 0.0,
-      "tone": "neutral"
-    },
-    {
-      "id": "focus-this-week",
-      "size": "medium",
-      "type": "text",
-      "title": "What we're trying",
-      "body": "The one move we're trying right now, and when we'll check whether it's working.",
-      "tone": "neutral"
-    },
-    {
-      "id": "upcoming",
-      "size": "small",
-      "type": "dates",
-      "title": "Upcoming",
-      "body": [
-        "Key dates land here from chat"
-      ],
-      "tone": "neutral"
-    },
-    {
-      "id": "teacher-goals",
-      "size": "medium",
-      "type": "checklist",
-      "title": "My goals",
-      "body": [
-        { "text": "Your goals from setup appear here", "done": false }
-      ],
-      "tone": "neutral"
-    },
-    {
-      "id": "generated-artifacts",
-      "size": "small",
-      "type": "files",
-      "title": "Made for you",
-      "body": [
-        {
-          "name": "Files your AI makes show up here",
-          "type": "folder",
-          "children": []
-        }
-      ],
-      "tone": "neutral"
-    }
-  ]
+  "subtitle": "Simple apps for your class. They run on this computer, so student names never leave it.",
+  "cards": []
 }
 </script>
 
 <script type="application/json" id="dashboard-demo-data">
 {
-  "title": "Otter — Mr. Nupen's 8th Grade English",
-  "subtitle": "Made-up demo class · Week 12 of 16 · Demo Semester, in the sidebar, tells the whole story",
+  "title": "Mr. Nupen's 8th Grade English",
+  "subtitle": "Made-up class · Week 12 of 16 · Missing work",
   "cards": [
     {
-      "id": "demo-class-now",
-      "size": "medium",
-      "type": "text",
-      "title": "Where the class is",
-      "body": "12 strong · 8 steady · 4 struggling. The number we watch, students with 3+ missing: 4. It started at 5, 6, 5 and hit 9 in Week 5.",
-      "tone": "good"
+      "id": "demo-trend",
+      "size": "large",
+      "type": "trend",
+      "title": "Students with 3 or more missing",
+      "body": "down from 9 in Week 5",
+      "tone": "good",
+      "goal": 3,
+      "goalLabel": "goal: 3 or fewer",
+      "points": [
+        {
+          "label": "Wk 1",
+          "value": 5
+        },
+        {
+          "label": "Wk 2",
+          "value": 6
+        },
+        {
+          "label": "Wk 3",
+          "value": 5
+        },
+        {
+          "label": "Wk 4",
+          "value": 7
+        },
+        {
+          "label": "Wk 5",
+          "value": 9
+        },
+        {
+          "label": "Wk 6",
+          "value": 4
+        },
+        {
+          "label": "Wk 7",
+          "value": 3
+        },
+        {
+          "label": "Wk 8",
+          "value": 4
+        },
+        {
+          "label": "Wk 9",
+          "value": 3
+        },
+        {
+          "label": "Wk 10",
+          "value": 5
+        },
+        {
+          "label": "Wk 11",
+          "value": 4
+        },
+        {
+          "label": "Wk 12",
+          "value": 4
+        }
+      ]
     },
     {
       "id": "demo-current-unit",
@@ -580,8 +554,8 @@
       "id": "demo-focus-this-week",
       "size": "medium",
       "type": "text",
-      "title": "Current focus",
-      "body": "What we're trying: a 60-second student self-check (promising, less proven). Number we're watching: students with 3+ missing. Next check: Week 14.",
+      "title": "What we're trying",
+      "body": "A 60-second student self-check at the end of class (promising, less proven). Next check: Week 14.",
       "tone": "neutral"
     },
     {
@@ -602,9 +576,18 @@
       "type": "checklist",
       "title": "Moves so far, one at a time",
       "body": [
-        { "text": "Reminders naming one task and one moment (kept)", "done": true },
-        { "text": "A weekly note to every family (kept)", "done": true },
-        { "text": "Student self-check (checking in Week 14)", "done": false }
+        {
+          "text": "Reminders naming one task and one moment (kept)",
+          "done": true
+        },
+        {
+          "text": "A weekly note to every family (kept)",
+          "done": true
+        },
+        {
+          "text": "Student self-check (checking in Week 14)",
+          "done": false
+        }
       ],
       "tone": "good"
     },
@@ -618,9 +601,18 @@
           "name": "for-class/week-12",
           "type": "folder",
           "children": [
-            { "name": "reminder-slide.pptx", "type": "file" },
-            { "name": "self-check-sheet.md", "type": "file" },
-            { "name": "family-note-template.md", "type": "file" }
+            {
+              "name": "reminder-slide.pptx",
+              "type": "file"
+            },
+            {
+              "name": "self-check-sheet.md",
+              "type": "file"
+            },
+            {
+              "name": "family-note-template.md",
+              "type": "file"
+            }
           ]
         }
       ],
@@ -724,19 +716,14 @@ function renderHero(data, isDemo) {
     chipsEl.innerHTML = '';
     chipsEl.hidden = true;
   }
-
-  const hint = $('hero-hint');
-  hint.textContent = isDemo ? 'all made up' : 'a made-up class';
 }
 
 function renderCards(data) {
   const grid = $('grid');
   grid.innerHTML = '';
   const cards = (data && data.cards) || [];
-  if (cards.length === 0) {
-    grid.innerHTML = '<div class="empty-state">No cards yet. In the chat, ask your AI to fill in Class Tools.</div>';
-    return;
-  }
+  grid.hidden = cards.length === 0;   // a fresh install has no cards yet: the guide and the apps say it all
+  if (cards.length === 0) return;
   for (const card of cards) grid.appendChild(renderCard(card));
 }
 
@@ -969,42 +956,178 @@ function renderFileNode(node) {
   return li;
 }
 
+/* ---------- Where this page is open, and where the teacher chats ----------
+   Two halves, both worked out with no network:
+   - this page: classToolsWhere() in _nav.js (browser on this computer, beside
+     the chat, inside Claude, or the website's preview);
+   - the chat: my-classroom/where-you-chat.js (window.CLASSROOM_SETUP), which
+     the AI rewrites when it sees where it's running. Absent until setup. */
+function where() {
+  if (typeof window.classToolsWhere === 'function') return window.classToolsWhere();
+  // _nav.js didn't load (a lone copy of this page): a rough guess is enough.
+  const mac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+  return { place: location.hash === '#panel' ? 'claude-panel' : location.protocol === 'file:' ? 'browser' : 'web-preview',
+           os: mac ? 'mac' : 'windows', offline: navigator.onLine === false, mod: mac ? 'Cmd' : 'Ctrl', finder: mac ? 'Finder' : 'File Explorer' };
+}
+function openSteps(w) {
+  if (typeof window.classToolsOpenSteps === 'function') return window.classToolsOpenSteps(w);
+  return ['Open your classroom assistant folder, then the folder called local-tools.', 'Double-click ClassAI-dashboard. It opens in your web browser.', 'Bookmark it: press ' + w.mod + '+D.'];
+}
+function chatSetup() {
+  const s = window.CLASSROOM_SETUP;
+  if (!s || typeof s !== 'object') return null;
+  const chats = ['cowork-desktop', 'cowork-web', 'projects', 'claude-code'];
+  return {
+    chat: chats.includes(s.chat) ? s.chat : 'unknown',
+    project: typeof s.project === 'string' ? s.project.slice(0, 60) : '',
+    lastChat: /^\d{4}-\d{2}-\d{2}$/.test(s.lastChat || '') ? s.lastChat : ''
+  };
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kbd = k => '<kbd>' + esc(k) + '</kbd>';
+function niceDate(iso) {
+  const d = new Date(iso + 'T12:00:00');
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+function daysSince(iso) {
+  const d = new Date(iso + 'T12:00:00');
+  return isNaN(d) ? 0 : Math.floor((Date.now() - d.getTime()) / 86400000);
+}
+const GETTING_STARTED = 'https://github.com/mattnupen/My-Classroom-Assistant/blob/main/setup/getting-started.md';
+
+// The guide: a title, a one-line summary for when it's folded, three steps, a note.
+function buildGuide(w, setup, setUp) {
+  if (w.place === 'web-preview') return {
+    title: 'This is a preview', open: true,
+    steps: [
+      'Look around with made-up students: click <strong>See a made-up class</strong> below, or open any app and click <strong>Load demo class</strong>.',
+      'To use it with your own class, download My Classroom Assistant. It\'s free. <a href="' + GETTING_STARTED + '" target="_blank" rel="noopener">Getting started</a> walks you through it.',
+      'Then open this page from the folder you downloaded. It runs on your own computer, with no internet needed.'
+    ]
+  };
+  if (w.place === 'inside-claude') return {
+    title: 'You\'re looking at this inside Claude', open: true,
+    steps: openSteps(w).map(esc),
+    note: 'Everything here works inside Claude with the made-up class. For your real class, use your web browser, so student names stay on this computer.'
+  };
+  if (!setUp) {
+    if (['chromebook', 'ipad', 'android'].includes(w.os)) return {
+      title: 'Get started', open: true,
+      steps: [
+        'Every app here works on this device. Try one: open any app and click <strong>Load demo class</strong>.',
+        'To set up your classroom assistant, you need the Claude app on a Mac or Windows computer. Copy this whole folder there.',
+        'On that computer, open the Claude app, start a chat in <strong>Cowork</strong> with this folder, and say <strong>hi</strong>.'
+      ]
+    };
+    return {
+      title: 'Get started', open: true,
+      steps: [
+        'Open the Claude app on this computer and start a chat in <strong>Cowork</strong>. When it asks for a folder, choose your classroom assistant folder (the one this page lives in).',
+        'Say <strong>hi</strong>. You\'ll answer about 10 minutes of quick questions, then get a plan for this week.',
+        'Bookmark this page so it\'s one click next time: press ' + kbd(w.mod + '+D') + '.'
+      ],
+      note: 'Using a Claude project instead? Connect this folder to the project, then say hi there. Curious first? Click <strong>See a made-up class</strong> below.'
+    };
+  }
+  const away = setup && (setup.chat === 'cowork-web' || setup.chat === 'projects');
+  const keepOpen = ' Keep the Claude app open on this computer while you chat, so your assistant can update this page and remember your class.';
+  const chatLine = !setup || setup.chat === 'unknown' ? 'You chat with your assistant in Claude, with your classroom assistant folder.'
+    : setup.chat === 'cowork-desktop' ? 'You chat with your assistant in the Claude app, in <strong>Cowork</strong>. Click your classroom chat in the list on the left.'
+    : setup.chat === 'cowork-web' ? 'You chat with your assistant in <strong>Cowork on the web</strong>.' + keepOpen
+    : setup.chat === 'projects' ? 'You chat with your assistant in your <strong>Claude project</strong>' + (setup.project ? ', “' + esc(setup.project) + '”' : '') + '.' + keepOpen
+    : 'You chat with your assistant in <strong>Claude Code</strong>, in this folder.';
+  const hint = !setup || setup.chat === 'unknown' ? '— you chat with your assistant in Claude; this page updates as you go'
+    : setup.chat === 'cowork-desktop' ? '— you chat in Cowork, in the Claude app; this page updates as you go'
+    : setup.chat === 'cowork-web' ? '— you chat in Cowork on the web; keep the Claude app open on this computer'
+    : setup.chat === 'projects' ? '— you chat in your Claude project; keep the Claude app open on this computer'
+    : '— you chat in Claude Code; this page updates as you go';
+  const g = {
+    title: 'How this works', hint, open: false,
+    steps: [
+      chatLine,
+      'When you share a new number, your assistant updates this page. To see the latest, refresh it: ' + kbd(w.mod + '+R') + '.',
+      'Anything with student names happens in the apps below. They run on this computer, and names never leave it.'
+    ]
+  };
+  if (setup && setup.lastChat && daysSince(setup.lastChat) > 14) {
+    g.open = true;
+    g.note = 'Your assistant last updated this page on ' + esc(niceDate(setup.lastChat)) + '.' +
+      (away ? ' If you\'ve been chatting away from this computer, open the Claude app here and say hi, so it can catch up.' : ' Say hi in your chat when you\'re ready to pick up again.');
+  }
+  return g;
+}
+
+function renderGuide(w, setup, setUp) {
+  const g = buildGuide(w, setup, setUp);
+  $('guide-title').textContent = g.title;
+  $('guide-hint').textContent = g.hint || '';
+  $('guide-steps').innerHTML = g.steps.map(t => '<li><span>' + t + '</span></li>').join('');
+  $('guide-note').innerHTML = g.note || '';
+  $('guide').open = !!g.open;
+  $('panel-steps').innerHTML = openSteps(w).map(t => '<li>' + esc(t) + '</li>').join('');
+}
+
+function renderWhereChips(w, setup) {
+  const chips = [];
+  if (w.place === 'browser') chips.push(['Runs on this computer', '']);
+  if (w.place === 'inside-claude') chips.push(['Open inside Claude', 'w-warn']);
+  if (w.place === 'web-preview') chips.push(['Preview with made-up students', 'w-info']);
+  if (w.offline && w.place !== 'web-preview') chips.push(['No internet right now. Everything here still works.', '']);
+  if (setup && setup.lastChat && w.place !== 'web-preview') {
+    chips.push(['Updated by your assistant ' + niceDate(setup.lastChat), daysSince(setup.lastChat) > 14 ? 'w-warn' : 'w-info']);
+  }
+  $('where-chips').innerHTML = chips.map(([t, c]) => '<span class="wchip ' + c + '">' + esc(t) + '</span>').join('');
+}
+
+function renderApps() {
+  const box = $('app-tiles');
+  if (typeof DEFAULT_APPS === 'undefined') { box.innerHTML = ''; return; }
+  const mine = typeof teacherApps === 'function' ? teacherApps() : [];
+  const href = f => (typeof appHref === 'function' ? appHref(f) : './' + f);
+  box.innerHTML = DEFAULT_APPS.concat(mine).filter(a => a.id !== 'classai-dashboard').map(a =>
+    '<a class="app-tile" href="' + esc(href(a.file)) + '"><span class="ico" aria-hidden="true">' + ((typeof ICONS !== 'undefined' && ICONS[a.icon]) || '') + '</span>' +
+    '<span><strong>' + esc(a.label) + '</strong><span class="d">' + esc(a.description || '') + '</span></span></a>').join('');
+}
+
 function init() {
   const data = loadDashboardData();
-  // Fold the "How Class Tools works" panel to one line only once the class is
-  // really running: the page has been retitled with the class's name. A new install
-  // (or a copied template still titled "Class Tools") keeps it open.
-  // Also folds once the teacher's cards include the graph of their number.
-  const hasTrend = !!(data && Array.isArray(data.cards) && data.cards.some(c => c && c.type === 'trend'));
-  if (window.DASHBOARD_DATA !== undefined && data && (hasTrend || (data.title && data.title !== 'Class Tools'))) $('orient').open = false;
+  const w = where();
+  const setup = chatSetup();
+  const setUp = window.DASHBOARD_DATA !== undefined;
   renderHero(data, false);
   renderCards(data);
+  renderWhereChips(w, setup);
+  renderGuide(w, setup, setUp);
+  renderApps();
+  window.addEventListener('online', () => renderWhereChips(where(), setup));
+  window.addEventListener('offline', () => renderWhereChips(where(), setup));
 
   // Demo class toggle — swaps in the fictional class at runtime. Nothing is saved.
   const btn = $('btn-demo');
   const grid = $('grid');
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let demoOn = false;
-  let orientWasOpen = $('orient').open;
+  let instant = false;
+  let guideWasOpen = $('guide').open;
   btn.addEventListener('click', () => {
     demoOn = !demoOn;
     btn.setAttribute('aria-pressed', String(demoOn));
-    $('btn-demo-label').textContent = demoOn ? 'Back to my class' : 'See a demo class';
+    $('btn-demo-label').textContent = demoOn ? 'Back to my class' : 'See a made-up class';
     btn.classList.toggle('is-on', demoOn);
-    if (demoOn) { orientWasOpen = $('orient').open; $('orient').open = false; }
-    else $('orient').open = orientWasOpen;
+    if (demoOn) { guideWasOpen = $('guide').open; $('guide').open = false; }
+    else $('guide').open = guideWasOpen;
     const swap = () => {
       const d = demoOn ? loadInlineJSON('dashboard-demo-data') : data;
       renderHero(d, demoOn);
       renderCards(d);
       grid.classList.remove('is-swapping');
+      if (!instant) window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     };
     if (calm || instant) return swap();
     grid.classList.add('is-swapping');
     setTimeout(swap, 150);
   });
   // A link ending in #demo (for example from the homepage) opens straight into the demo class.
-  let instant = false;
   if (location.hash === '#demo') { instant = true; btn.click(); instant = false; }
 }
 

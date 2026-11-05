@@ -105,7 +105,7 @@
     <span class="app-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 6.4a3.8 3.8 0 0 0-5 5L3 18l3 3 6.6-6.6a3.8 3.8 0 0 0 5-5l-2.6 2.6-2.4-2.4z"/></svg></span>
     <div class="app-hero-text">
       <h1>App Studio</h1>
-      <h2>Ideas for new apps Claude can build for your class — copy one, or describe your own.</h2>
+      <h2>Ask Claude to build a small app for your class. Pick an idea below, or describe your own.</h2>
     </div>
   </header>
 
@@ -115,14 +115,14 @@
     <ol>
       <li>In Claude, click your name at the bottom left, then open <b>Settings → Capabilities</b> and switch on <b>Code execution and file creation</b>. It only lets Claude make files for you; it doesn't change anything else on your computer.</li>
       <li>Click <b>Customize → Skills</b>, then <b>+ → Create skill → Upload a skill</b>. Choose <span class="file">teacher-app-builder-skill-upload.zip</span> from your My Classroom Assistant folder. Don’t unzip it first.</li>
-      <li>Check it worked: in a new Cowork chat, type <b>build me an app</b>. Claude should ask what you’d like the app to help you do.</li>
+      <li>Check it worked: in a new chat with Claude, type <b>build me an app</b>. Claude should ask what you’d like the app to help you do.</li>
     </ol>
     <p class="more"><a href="https://github.com/mattnupen/My-Classroom-Assistant/blob/main/docs/teacher-app-builder.md" target="_blank" rel="noopener noreferrer">Step-by-step guide, and what to do if something doesn’t match</a> — or just ask Claude: “help me add the app builder.”</p>
     <p class="note">On a school or district account? Your administrator may need to turn skills on first.</p>
   </section>
 
   <div class="how last">
-    <b>Then:</b> copy an idea below, paste it into a Cowork chat, and answer a question or two. Your new app shows up in this sidebar under <b>Your apps</b>. Every app that uses your class list has a <b>Try it with a made-up class</b> button — try that first.
+    <b>Then:</b> copy an idea below, paste it into your chat with Claude, and answer a question or two. Your new app shows up in this sidebar under <b>Your apps</b>. Every app that uses your class list has a <b>Try it with a made-up class</b> button — try that first.
   </div>
 
   <div class="grid" id="grid"></div>
@@ -201,7 +201,7 @@ for (const idea of IDEAS) {
       t.value = fullPrompt; document.body.appendChild(t); t.select();
       document.execCommand('copy'); document.body.removeChild(t);
     }
-    btn.textContent = 'Copied — paste it into Cowork';
+    btn.textContent = 'Copied. Paste it into your chat with Claude';
     btn.classList.add('copied');
     setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2200);
   });

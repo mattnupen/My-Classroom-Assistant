@@ -8,12 +8,16 @@ Plain-language notes on each version, for teachers. To get an update, say **"upd
 - **More about your room.** It asks what you have to work with and how things should reach your students (slides, printouts, words for the board, or posts for your online class page).
 - **You or your students shape its personality.** Pick one of three in the first chat, or let your class vote: you get slides and a Google Form, and it fills in its name and voice when you share the results. Your plan for the week doesn't wait for the vote.
 - **Class Tools, from day one.** The first chat gives you a link to click and bookmark, and tells you about the app builder.
-- **Class Tools looks like one product now.** Every app inside it (Class Pulse, Progress Cards, Parent Messages, Badges, Random Groups, and the rest) uses the same warm paper look as the homepage, with bigger buttons and clearer steps. Printed cards and certificates keep their size and layout.
-- **A graph of your number, next to the chat.** Once your class is running, your dashboard opens beside your chat with a simple line of your weekly count heading toward the goal. The chat stays short: when you share a new count, your AI updates the graph and says so in one line. The separate "class page" is gone; there's just your dashboard.
+- **Class Tools looks like one product now.** Every app inside it (Weekly Count, Missing Work Cards, Parent Messages, Badges, Random Groups, and the rest) uses the same warm paper look as the homepage, with bigger buttons and clearer steps. Printed cards and certificates keep their size and layout.
+- **A graph of your number, next to the chat.** Once your class is running, your dashboard opens beside your chat in the Claude app, with a simple line of your weekly count heading toward the goal. The chat stays short: when you share a new count, your AI updates the graph and says so in one line. The separate "class page" is gone; there's just your dashboard.
 - **Apps you build match too.** New apps from the app builder get the same look.
+- **Plainer names for the confusing apps.** Class Pulse is now **Weekly Count**, Progress Cards is **Missing Work Cards**, Gradebook Analytics is **Missing Work List**, and Feedback Cleaner is **Survey Name Remover**. Same apps, same buttons.
+- **A simpler home page.** Three short steps at the top for the way you use it, then your class, then every app with one line on what it's for.
+- **Works however you chat.** Cowork in the Claude app, Cowork on the web, or a Claude project: your assistant notices which one, and the home page shows you the steps for it. If your notes are on another computer, it tells you how to let it catch up.
+- **No internet needed.** Every app now reads your gradebook (CSV or Excel) without going online, including apps the app builder makes. They also work if you open them inside Claude, with a note to use your web browser for real student names.
 - **Fixed: grades in Parent Messages.** Notes home showed a grade like "0.9%" in place of "89%." They now show the right percent and letter.
 
-**Anything to do?** If you added the app builder before, remove the old one in Claude (Customize → Skills) and upload the new `teacher-app-builder-skill-upload.zip`.
+**Anything to do?** If you added the app builder before, remove the old one in Claude (Customize → Skills) and upload the new `teacher-app-builder-skill-upload.zip`. Apps you already built keep working; your assistant updates them to work offline when you update.
 
 ## 2.1 — September 23, 2026
 

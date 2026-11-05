@@ -2,10 +2,9 @@
 // YOUR class. Edited by your AI through chat; keep them matching the AI's notes
 // (dashboard.md). Class totals only — counts and movement, never a student's name.
 //
-// When this file is present it REPLACES Class Tools' built-in welcome cards.
-// Once there is a trend card (or `title` is no longer "Class Tools"), the "How
-// Class Tools works" panel folds to one line. Delete this file (or empty the cards
-// array) to fall back to the shipped default.
+// When this file is present it REPLACES Class Tools' built-in welcome view, and
+// the guide at the top of the page folds to one line ("How this works"). Delete
+// this file to fall back to the shipped welcome view.
 //
 // SCHEMA — matches local-tools/ClassAI-dashboard.html exactly.
 //   title    — the big heading: "Class Tools" until the trend card exists, then the class ("7th Grade Science")
@@ -13,7 +12,7 @@
 //   cards[]  — each card needs id, size, type, title, body, tone
 //     id       stable forever, never renamed
 //     size     "large" | "medium" | "small"
-//     tone     "good" | "warn" | "neutral"
+//     tone     "good" | "warning" | "neutral"
 //     type     decides what `body` must look like:
 //       "text"      → body is a string
 //       "progress"  → body is a string, plus a numeric `progress` from 0.0 to 1.0
@@ -27,7 +26,7 @@
 //
 window.DASHBOARD_DATA = {
   "title": "Class Tools",
-  "subtitle": "Your offline apps are in the sidebar. Your AI keeps these cards up to date as you chat.",
+  "subtitle": "Your AI keeps these cards up to date as you chat.",
   "cards": [
     {
       "id": "mission",

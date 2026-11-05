@@ -30,6 +30,13 @@ Download the [ZIP file](https://github.com/mattnupen/My-Classroom-Assistant/arch
 
 In the Claude app, start a Cowork conversation and choose this folder as the one to work in. If Cowork asks whether it can read and change files in the folder, say yes — that's how your AI remembers your class between chats.
 
+**Rather chat on the web, or in a Claude project?** That works too. Your class notes still live in this folder on your Mac or Windows computer, so two things matter:
+
+- **Connect the folder once.** Open the Claude app on that computer and allow Claude to use this folder when it asks.
+- **Keep the Claude app open on that computer while you chat** (it can sit in the background). That's how your AI reads and updates your class notes and your dashboard from the web, a project, or your phone. If the app is closed, your AI can still help, and it catches up next time.
+
+The dashboard's guide (at the top of Class Tools) notices which way you chat and shows the steps for that.
+
 ## 4. Say hi (about 10–15 minutes)
 
 Type **"set up my classroom"** — or just **"hi."** Here's what happens:
@@ -37,13 +44,14 @@ Type **"set up my classroom"** — or just **"hi."** Here's what happens:
 - **A short hello and how it works**, in three lines. Then it asks what you teach.
 - **Quick questions, mostly with buttons to click.** Each card has two to four answers to pick from, and you can always type your own. "Not sure" is fine.
   1. Your class: how big, how many sections, what it's like
-  2. The one thing you'd most like to be different this semester, from five ready-made challenges: **missing work, participation, attendance, transitions, or reading**, or your own. Name several and it helps you pick the one that bugs you most. The others are parked, not forgotten.
-  3. **What that problem looks like in your room:** how many kids, which work or which moments, why you think it happens, what you do now, and your policies (late work, say). It tells you back what it heard before it suggests anything.
-  4. Your room: what you have to work with (a projector, a whiteboard, laptops, a budget), where assignments live, and how things should reach your students: slides you project, printouts, words for the board, or posts for your online class page. Students never message it; everything goes through you.
-  5. Whether you'll share student names and grades with it. The default, and the answer if you're not sure, is no: names stay on your computer and you share class totals. (Only if you use Claude for Teachers *and* your district has said yes can you share more. See Track 2, step 2.)
-  6. Anything it should never do in your room
-  7. Who shapes its personality (its name and how it sounds to students): **you, now** (pick from three starting points), **your students, by vote** (it gives you slides and a Google Form for about 15 minutes of class, and fills in its personality when you share the results), or **later**
-- **It gives you this week, right then.** One thing to try, starting now, on one page: what to do tomorrow, what to say, and how you'll know by Friday. It's built on what you told it, and it doesn't wait for the vote. If it needs a count from your gradebook, that's one line of the week, not homework before the plan.
+  2. Whether your students get a say: they can vote on what it works on, on its name and how it sounds to students, or both. It gives you slides and a Google Form for about 15 minutes of class. Or you pick, now or later.
+  3. The main challenge you want it to work on for your class (or the 2 or 3 for your students' ballot), from five ready-made challenges: **missing work, participation, attendance, transitions, or reading**, or your own. Name several and it helps you pick the one that bugs you most. The others are parked, not forgotten.
+  4. **What that problem looks like in your room:** how many kids, which work or which moments, why you think it happens, what you do now, and your policies (late work, say). It tells you back what it heard before it suggests anything.
+  5. Your room: what you have to work with (a projector, a whiteboard, laptops, a printer), a budget if you want one for things it suggests buying, where assignments live, and how things should reach your students: slides you project, printouts, words for the board, or posts for your online class page. Students never message it; everything goes through you.
+  6. Whether student data can be shared with it: no, not sure, or yes. No and not sure work the same way: names stay on your computer and you share class totals. (Only if you use Claude for Teachers *and* your district has said yes can you share more. See Track 2, step 2.)
+  7. Anything it should never do in your room
+  8. If you're picking its personality yourself: a starting point (three to choose from), a name, and a tone
+- **It gives you this week, right then.** One thing to try, starting now, on one page: what to do tomorrow, what to say, and how you'll know by Friday. It's built on what you told it. If your students are voting on the goal, this week's plan is the vote, and the full plan comes when you share the results. If it needs a count from your gradebook, that's one line of the week, not homework before the plan.
 - **It shows you Class Tools**, the page with your offline apps, with a link to click and bookmark, and tells you about the custom Claude skill that builds simple apps for your class when you ask.
 - **It ends with one next step,** and how long it takes. The practice run and launch come later, one at a time, when you have room.
 
@@ -53,12 +61,12 @@ Have to leave partway? It saves as it goes. Next time, say **"let's keep going."
 
 ## 5. Practice run with a made-up class (about 20 minutes)
 
-In Cowork, say **"show me the practice run"** and your AI walks you through it one step at a time. Or do it yourself:
+In your chat, say **"show me the practice run"** and your AI walks you through it one step at a time. Or do it yourself:
 
 1. In the project folder, open the **local-tools** folder and double-click **ClassAI-dashboard**. It opens in your web browser. This is **Class Tools**, your home base; the sidebar on the left gets you to every app.
-2. Click **Class Pulse** → **Load demo class** → **Generate**. You get a short summary of a made-up class — counts only, no names.
-3. Click **Copy** next to the summary, paste it into Cowork, and say **"this is the practice class — show me a Monday."** Your AI reads the numbers, suggests one thing to try first, says how strong the research behind it is, and names the number to watch and when you'll check it. That's the weekly routine, start to finish.
-4. Try any other app in the sidebar the same way — each has a **Load demo class** button. **Progress Cards** (print a sample card) and **Parent Messages** are good next ones.
+2. Click **Weekly Count** → **Load demo class** → **Count**. You get a short summary of a made-up class — counts only, no names.
+3. Click **Copy** next to the summary, paste it into your chat, and say **"this is the practice class — show me a Monday."** Your AI reads the numbers, suggests one thing to try first, says how strong the research behind it is, and names the number to watch and when you'll check it. That's the weekly routine, start to finish.
+4. Try any other app in the sidebar the same way — each has a **Load demo class** button. **Missing Work Cards** (print a sample card) and **Parent Messages** are good next ones.
 
 Those apps run entirely in your browser and send nothing anywhere. When real students come in, their names stay there.
 
@@ -109,7 +117,7 @@ Say **"give me a blank crisis card to print."** Fill it in by hand and keep it o
 
 - **Week 1:** a 10-minute introduction to the project, then a quick vote on the name and one or two personality traits
 - **A few days later:** a runoff between the top picks
-- **Next time you open Cowork:** tell your AI what they chose. It saves it and introduces itself in its new voice.
+- **Next time you chat:** tell your AI what they chose. It saves it and introduces itself in its new voice.
 
 Say **"help me plan the vote"** and your AI drafts the lesson and the ballot.
 
@@ -117,7 +125,7 @@ Say **"help me plan the vote"** and your AI drafts the lesson and the ballot.
 
 - Introduce your AI to the class (ask for its "meet your AI" card) and tell students what to expect in a sentence or two. Keep doing what you've already started.
 - Go gently the first few days. Watch for confusion or pushback.
-- **Each Monday:** give your AI this week's number for your challenge and just say hi (or "what am I doing this week?"). For missing work, type the total missing and how many kids have 3 or more missing, or let **Class Pulse** count them: download the gradebook from its Export button, drag it into Class Pulse, click **Generate**, then **Copy**, and paste it into Cowork. For attendance, participation, transitions, or reading, it's a number you jot down during the week (your AI shows you how), so just type it in. Either way, tell your AI anything you noticed that the numbers don't show.
+- **Each Monday:** give your AI this week's number for your challenge and just say hi (or "what am I doing this week?"). For missing work, type the total missing and how many kids have 3 or more missing, or let **Weekly Count** count them: download the gradebook from its Export button, drag it into Weekly Count, click **Count**, then **Copy**, and paste it into Cowork. For attendance, participation, transitions, or reading, it's a number you jot down during the week (your AI shows you how), so just type it in. Either way, tell your AI anything you noticed that the numbers don't show.
 
 Something will feel off in the first week or two; that's normal. Tell your AI what felt wrong and it will help you fix how it's running before changing anything.
 
@@ -125,7 +133,7 @@ Something will feel off in the first week or two; that's normal. Tell your AI wh
 
 ## When you're stuck
 
-- **An app isn't working?** Check your internet connection (the apps download one small piece the first time you use them), or try a different browser.
+- **An app isn't working?** The apps don't need the internet. Open it from your folder in your web browser (not inside Claude), or try a different browser. Got an older Excel file (`.xls`)? Download it from your gradebook as CSV instead.
 - **Your AI sounds off?** Tell it: "you sound too chirpy," "shorter, please." It will adjust.
 - **Too much this week?** Say **"what's the least I can do this week?"**
 - **Not sure it's all set up right?** Say **"check my setup."**

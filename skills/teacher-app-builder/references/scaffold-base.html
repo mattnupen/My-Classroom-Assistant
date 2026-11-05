@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <!--
   CSP allowlist — do not loosen. references/verification-prompt.md checks this line is unchanged.
-  Allowed: SheetJS CDN (for CSV/XLSX parsing). Nothing else.
+  Allowed: nothing from outside this file. Spreadsheets are read by the inline reader.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
 <title>{{TITLE}}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- {{SHEETJS_SLOT}} -->
+<script>
+// {{SHEET_READER_SLOT}}
+</script>
 <style>
   /* ---- "Chalk & Marker", the house style from
      content-templates/app-ui-guidelines.md (the same look as the homepage and

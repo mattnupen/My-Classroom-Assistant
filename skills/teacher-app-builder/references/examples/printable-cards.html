@@ -2,7 +2,7 @@
   PATTERN: printable-cards
   Use when the teacher wants one card per row (e.g., one card per student), formatted to print.
   Body and logic blocks plug into the scaffold's {{BODY_SLOT}} and {{LOGIC_SLOT}}.
-  Needs the SheetJS script in {{SHEETJS_SLOT}}.
+  Needs references/sheet-read.js in {{SHEET_READER_SLOT}}.
 -->
 
 <!-- BODY -->
@@ -42,14 +42,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&
 let rows = [];  // in memory only — never saved
 function loaded(newRows, label) {
   rows = newRows;
+  document.getElementById('loaded-note').className = 'status-ok';
   document.getElementById('loaded-note').textContent = rows.length + ' students loaded' + label + '.';
   document.getElementById('step-generate').hidden = false;
 }
 document.getElementById('file-input').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  loaded(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]), '');
+  let read;
+  try { read = await readSheetRows(file); }
+  catch (err) {
+    const note = document.getElementById('loaded-note');
+    note.textContent = err.message; note.className = 'status-error';
+    document.getElementById('step-generate').hidden = false;
+    return;
+  }
+  loaded(read, '');
 });
 document.getElementById('btn-practice').addEventListener('click', () => loaded(PRACTICE_ROWS, ' (made-up practice class)'));
 document.getElementById('btn-generate').addEventListener('click', () => {

@@ -9,7 +9,7 @@ Students never use the AI, and you don't use it during class. It works through y
 ## The minimum week: about 10 minutes
 
 **1. Before Monday: get this week's number (a couple of minutes).** Which number depends on your challenge:
-- **Missing work (from the gradebook).** Offline option: type two numbers from your gradebook, the total missing and how many kids have 3 or more missing. If counting is a pain, let **Class Pulse** count them: download your gradebook with its **Export** button, drag it into Class Pulse, click **Generate**, then **Copy**, and paste it into the chat. Claude for Teachers option: just share your gradebook in the chat.
+- **Missing work (from the gradebook).** Offline option: type two numbers from your gradebook, the total missing and how many kids have 3 or more missing. If counting is a pain, let **Weekly Count** count them: download your gradebook with its **Export** button, drag it into Weekly Count, click **Count**, then **Copy**, and paste it into the chat. Claude for Teachers option: just share your gradebook in the chat.
 - **Attendance, voices, reading, or a timed transition (a count you keep).** Have the number ready: this week's absence count, your clipboard tally of voices (two lessons a week), or each day's stopwatch time. You'll type it in on Monday.
 
 **2. Monday: open a chat and say hi, or "what am I doing this week?" (about 5 minutes).** A count you gave on Friday counts; no need to send it again. Your AI records the number, updates your dashboard (the graph of your number, next to the chat), and gives you the week on one page for the **one** thing you're trying: what to do each day, what to say, and anything to print. You look it over and change what you want.
@@ -54,9 +54,9 @@ If there's no new number, say so and ask for it. Never guess.
 
 - **A two-minute morning check-in.** Tell your AI what you're teaching today and anything you noticed yesterday; it drafts what you ask for. Helpful, never required.
 - **Printing and prep, only when the current move calls for it:**
-  - Missing-work cards for each student: the **Progress Cards** app.
+  - Missing-work cards for each student: the **Missing Work Cards** app.
   - Notes home from one template: the **Parent Messages** app.
-  - Certificates for effort and comebacks: the **Badges** app.
+  - Badges for effort and comebacks: the **Badges** app.
 
   These apps run on your computer, and names stay there.
 
@@ -64,7 +64,7 @@ If there's no new number, say so and ask for it. Never guess.
 
 ## Every 4–6 weeks: the season finale (15 minutes of prep, part of one class)
 
-Your AI makes the scoreboard (class totals, week by week) and a three-question look-back for the class (a short anonymous survey). Students answer anonymously, and you put the answers through the **Feedback Cleaner** app before sharing them. Then you decide what to try next together. By default, the class **keeps the same challenge** and starts the next strategy. It only changes if you decide it should.
+Your AI makes the scoreboard (class totals, week by week) and a three-question look-back for the class (a short anonymous survey). Students answer anonymously, and you put the answers through the **Survey Name Remover** app before sharing them. Then you decide what to try next together. By default, the class **keeps the same challenge** and starts the next strategy. It only changes if you decide it should.
 
 ## Once a season, in the background
 

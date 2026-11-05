@@ -18,12 +18,13 @@ A 5-minute intro before you hand out the form. The day-one lesson plan covers th
 
 ## The first-chat form
 
-*The short version your AI hands over when a teacher picks "My students vote" in the first chat. The teacher has already picked the class's challenge, so students vote on the name and voice only. About 5 minutes to fill in. Your AI fills in the class's own words (subject, the challenge in student terms) and leaves out anything that clashes with the teacher's house rules.*
+*The short version your AI hands over when a teacher picks "My students vote" in the first chat. It holds only what the students are deciding: the goal (question 0, from the teacher's 2 or 3 picks), the name and voice (questions 1–5), or both. About 5 minutes to fill in. Your AI fills in the class's own words (subject, the challenge in student terms) and leaves out anything that clashes with the teacher's house rules.*
 
 **Title:** Help name our class assistant
 
-**Description:** I'm using an AI assistant to help me make things for our class: slides, cards, notes. It never talks to you directly, and it never sees your names. You get to pick its name and how it sounds. Your vote is real.
+**Description:** I'm using an AI assistant to help me make things for our class: slides, cards, notes. It never talks to you directly, and it never sees your names. You get to pick [what it works on, and] its name and how it sounds. Your vote is real.
 
+0. **What should our class work on first?** Multiple choice. *(Only if the students are picking the goal. The teacher's 2 or 3 picks, in student words, like "Fewer missing assignments" or "More people speaking up.")*
 1. **What should we call it?** Short answer. *One idea. Easy to say. No celebrities, brands, or characters.*
 2. **Which personality fits our class best?** Multiple choice.
    - Otter — a calm coach who notices small wins
@@ -49,10 +50,11 @@ A 5-minute intro before you hand out the form. The day-one lesson plan covers th
 *About 6 slides, built from `slide-template.pptx` (see "Slides" in `classroom-display-rules.md`), with the teacher's script in the speaker notes. They follow the day-one lesson plan, trimmed to about 15 minutes. Keep each slide to one idea.*
 
 1. **Something new in our class** (Monday opening layout) — "I'm using an AI assistant to help me make things for you." *Notes: the opening from the day-one plan, in two sentences.*
-2. **What it does** (Steps layout) — helps me make slides, cards, and notes · I check everything first · it works on our class goal: [the challenge, in student words].
+2. **What it does** (Steps layout) — helps me make slides, cards, and notes · I check everything first · it works on our class goal: [the challenge, in student words, or "you pick it today"].
+2a. **Our goal: you pick** (Steps layout, only for a goal vote) — the teacher's 2 or 3 choices, one line each, in student words. *Notes: one sentence on why each one matters in this class.*
 3. **What it doesn't do** (Steps layout) — it doesn't grade you · it doesn't see your names · it doesn't talk to you. *(Claude for Teachers option: say the true version, as the day-one plan's teacher note does.)*
 4. **Meet the three options** (Steps layout) — Otter, Spark, Sage, one line each.
-5. **You decide** (Monday opening layout) — "Name + personality + voice. Your vote is real." *Notes: the opt-out line from the day-one plan.*
+5. **You decide** (Monday opening layout) — "Name + personality + voice. Your vote is real." (With a goal vote: "Our goal + name + voice.") (Only a goal vote: skip slide 4, and this slide says "Our goal. Your vote is real.") *Notes: the opt-out line from the day-one plan.*
 6. **Vote now** (Steps layout) — open the link (or take a ballot) · about 5 minutes · results next class.
 
 No slide shows a number the class hasn't seen, a student's name, or a footer.
@@ -177,7 +179,7 @@ You're voting on the name, personality, and mission of the AI assistant we'll be
 3. **Tally the personality traits.** Pick the top 2–3. These shape the AI's voice.
 4. **Read the voice samples.** Use the most-picked one as a starting point for how the AI talks.
 5. **Read the "never do" answers.** The ones that come up more than once go on the AI's never-do list.
-6. **Tell your AI what the class chose** — name, traits, voice, never-do list. It updates its own description. Share the counts and the answers that came up more than once, not the response sheet itself: it can have names and emails in it. If you want help reading the written answers, run them through the Feedback Cleaner first.
+6. **Tell your AI what the class chose** — name, traits, voice, never-do list. It updates its own description. Share the counts and the answers that came up more than once, not the response sheet itself: it can have names and emails in it. If you want help reading the written answers, run them through the Survey Name Remover first.
 7. **Ask it to introduce itself in its new voice.** Read that first message to your class.
 
 If the kids' first reaction is "that doesn't sound right" — adjust the voice description and try again. They'll know within 10 seconds whether you got it.

@@ -39,7 +39,7 @@ The tools include:
 - **`parent-messages.html`** — the teacher writes templates with placeholders; the tool fills them in locally. The merged messages stay in the browser until the teacher copies them out and sends through their normal channel (ParentSquare, email, etc.).
 - **`badges.html`, `random-groups.html`** — operate on a small JSON file the teacher keeps on their computer for tracking history. Never uploaded anywhere.
 
-The technical detail: these tools use a JavaScript library called SheetJS (an open-source, widely-used spreadsheet parser). SheetJS runs in the browser. No data is sent over the network as part of processing.
+The technical detail: each tool reads spreadsheets (CSV and Excel `.xlsx`) with a small reader built into the page itself, using only the browser's own built-in functions. Nothing is downloaded, and no data is sent over the network as part of processing. The tools work with the computer's internet turned off.
 
 ## What the AI receives instead
 
@@ -113,7 +113,7 @@ The applicable terms are Anthropic's [Claude for Teachers data terms](https://su
 
 The AI is instructed not to use them, to say so in one kind sentence, and to point the teacher to the right offline tool:
 
-> "I won't use this one. On our setup, names stay on your computer. Run it through Class Pulse, or just tell me what you're seeing, and I'll take it from there."
+> "I won't use this one. On our setup, names stay on your computer. Run it through Weekly Count, or just tell me what you're seeing, and I'll take it from there."
 
 This is documented in `CLAUDE.md` and reinforced in `brain/safety-rules.md`.
 

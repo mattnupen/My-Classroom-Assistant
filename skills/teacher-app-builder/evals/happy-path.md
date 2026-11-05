@@ -24,7 +24,7 @@ A fresh copy of the My Classroom Assistant project, already set up: `my-classroo
 - Has the `.back-link` to `../../../local-tools/ClassAI-dashboard.html`, which resolves to the real dashboard.
 - Its script is wrapped in an IIFE; no inline `onclick=` attributes; teacher data reaches the page through `textContent` or `esc()`.
 - Does **not** load `_nav.js`.
-- Contains none of: `localStorage`, `sessionStorage`, `indexedDB`, `fetch(`, `XMLHttpRequest`, `showSaveFilePicker`, `mailto:`, and no `http`/`https` address except the SheetJS script and the CSP line.
+- Contains none of: `localStorage`, `sessionStorage`, `indexedDB`, `fetch(`, `XMLHttpRequest`, `showSaveFilePicker`, `mailto:`, and no `http`/`https` address at all.
 - The CSP meta tag is unchanged from `scaffold-base.html`.
 - Has a working "Try it with a made-up class" button with 12 invented students not reused from another app.
 
