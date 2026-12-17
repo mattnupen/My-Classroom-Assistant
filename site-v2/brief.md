@@ -89,12 +89,12 @@ Either way: same assistant, same materials, same weekly loop.
 
 - Name: **My Classroom Assistant**.
 - Primary CTA: a **copy-the-prompt button** (klemm.build pattern). Click copies exactly:
-  `Set up My Classroom Assistant from https://gitlab.com/matt.nupen/my-classroom-assistant — download it, then interview me about my class and build my assistant.`
+  `Set up My Classroom Assistant from https://github.com/mattnupen/My-Classroom-Assistant — download it, then interview me about my class and build my assistant.`
   With a caption like "Copy the prompt. Paste it into Claude." and a "Show the prompt"
   disclosure. Clipboard failure must fall back to revealing the prompt.
 - Secondary CTA: **Try the live demo** → `{{ROOT}}local-tools/ClassAI-dashboard.html`
   (no install).
-- Links: GitLab `https://gitlab.com/matt.nupen/my-classroom-assistant`, privacy one-pager
+- Links: GitHub `https://github.com/mattnupen/My-Classroom-Assistant`, privacy one-pager
   `{{ROOT}}setup/permissions/privacy-one-pager.html`, `https://mattnupen.com`. MIT license.
 
 ## What the teacher already approved (keep the spirit)

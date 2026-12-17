@@ -24,7 +24,7 @@ Can't find Cowork, or something won't install? That's a Claude question, not a p
 
 ## 2. Download this project (2 minutes)
 
-Download the [ZIP file](https://gitlab.com/matt.nupen/my-classroom-assistant/-/archive/main/my-classroom-assistant-main.zip), double-click it to unzip, and move the folder somewhere easy to find, like Documents. You can rename the folder; just don't move things around inside it.
+Download the [ZIP file](https://github.com/mattnupen/My-Classroom-Assistant/archive/refs/heads/main.zip), double-click it to unzip, and move the folder somewhere easy to find, like Documents. You can rename the folder; just don't move things around inside it.
 
 ## 3. Open the folder in Cowork (2 minutes)
 

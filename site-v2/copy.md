@@ -42,7 +42,7 @@ both needed a picture of their own. Nothing approved was cut.
 **Point:** Where you are and the one thing to do.
 
 - Wordmark: **My Classroom Assistant**
-- Links: `How it works` (→ #setup) · `Privacy` (→ #data) · `GitLab ↗`
+- Links: `How it works` (→ #setup) · `Privacy` (→ #data) · `GitHub ↗`
 - Nav button (after the hero scrolls away): **Copy the prompt**
   - On success it changes to: **Copied**, then goes back after 2 s.
 - Mobile: wordmark + **Copy the prompt** only. The links go in the footer.
@@ -79,7 +79,7 @@ Every week it plans a move and makes what you need.*)
 - Caption under it: Copy the prompt. Paste it into Claude. That’s the install.
 - Disclosure toggle: **Show the prompt** / **Hide the prompt**
 - Prompt shown and copied (exact, do not edit):
-  `Set up My Classroom Assistant from https://gitlab.com/matt.nupen/my-classroom-assistant — download it, then interview me about my class and build my assistant.`
+  `Set up My Classroom Assistant from https://github.com/mattnupen/My-Classroom-Assistant — download it, then interview me about my class and build my assistant.`
 - Success state (button): **Copied. Now paste it into Claude.**
 - Failure fallback (clipboard blocked; reveal the prompt and select it):
   Your browser blocked copying. Here it is. Select it and copy.
@@ -327,7 +327,7 @@ It comes with a 15-minute day-one lesson for introducing it to your class.
 ## 10 · footer
 
 - Wordmark: **My Classroom Assistant**
-- Links: `Try the demo` · `GitLab ↗` · `Privacy one-pager` · `Claude for Teachers ↗`
+- Links: `Try the demo` · `GitHub ↗` · `Privacy one-pager` · `Claude for Teachers ↗`
 - Line: Free and open source · MIT License
 - Credit: Made by a teacher · **Matt Nupen** (→ https://mattnupen.com)
   (Fact check: the README says it "started as an experiment in my own classroom." Say no more than that. No pilot details.)
